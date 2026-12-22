@@ -21,6 +21,7 @@ button { font-family: inherit; }
 
 #stage { position: relative; width: 100%; aspect-ratio: 192 / 176; background: #000; overflow: hidden; }
 #screen { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; image-rendering: pixelated; image-rendering: crisp-edges; display: block; touch-action: none; cursor: pointer; }
+#stage.whole #screen { object-fit: contain; object-position: 50% 50%; }
 #stage.shake { animation: shake .45s; }
 @keyframes shake { 20% { transform: translate(-4px, 2px); } 40% { transform: translate(4px, -2px); } 60% { transform: translate(-3px, -1px); } 80% { transform: translate(2px, 1px); } }
 #labels { position: absolute; inset: 0; pointer-events: none; }
@@ -160,6 +161,7 @@ button { font-family: inherit; }
 .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
 #choices .chip { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 8px; font-size: 13px; min-width: 0; }
 #choices .chip small { color: var(--dim); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#choices .chip span { white-space: nowrap; }
 #choices .chip.on { border-color: var(--hi); background: #25252b; }
 .thumbs { display: flex; gap: 5px; }
 #choices .thumbs button { flex: 1 1 0; min-width: 0; padding: 4px; text-align: center; }

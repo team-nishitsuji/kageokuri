@@ -109,7 +109,7 @@
     var pa = W.actors.nagi.area;
     if (pa !== lastArea) { var ar = W.AREAS[pa]; if (lastArea && ar && ar.kind === 'room' && G.exploring) roomName(ar.room.name); lastArea = pa; }
     updateLabels();
-    if (now - labelT > 120) { labelT = now; updateAct(); drawMini(); $('hud-place').textContent = W.where(); }
+    if (now - labelT > 120) { labelT = now; updateAct(); drawMini(); $('hud-place').textContent = G.ep ? W.where() : ''; }
   }
   requestAnimationFrame(frame);
 
@@ -302,7 +302,8 @@
   var down = null;
   // the picture can be cropped on short screens (object-fit: cover), so screen and canvas are matched here
   function fit() {
-    var r = cv.getBoundingClientRect(), k = Math.max(r.width / W.VW, r.height / W.VH) || 1;
+    var r = cv.getBoundingClientRect(), whole = $('stage').classList.contains('whole'), k = Math[whole ? 'min' : 'max'](r.width / W.VW, r.height / W.VH) || 1;
+    if (whole) return { r: r, k: k, dx: (r.width - W.VW * k) / 2, dy: (r.height - W.VH * k) / 2 };   // a puzzle shows all of its picture
     return { r: r, k: k, dx: (r.width - W.VW * k) * 0.5, dy: (r.height - W.VH * k) * 0.58 };
   }
   G.fit = fit;
@@ -463,7 +464,7 @@
   function showFace(who) { var face = $('face'); if (face) face.classList.toggle('hidden', !(who && W.portrait && W.portrait(face.getContext('2d'), who))); }
   G.n = function (t, o) { return G.say(null, t, o); };
   G.m = function (t, o) { return G.say('m', t, o); };
-  function hideChoices() { W.picFn = null; G.tapPic = null; if (G.picLabels) G.picLabels(null); $('choices').classList.add('hidden'); $('choices').innerHTML = ''; var pn = $('panel'); if (pn) pn.classList.remove('choosing'); $('app').classList.remove('tight'); $('stage').style.height = ''; $('stage').style.aspectRatio = ''; }
+  function hideChoices() { $('stage').classList.remove('whole'); W.picFn = null; G.tapPic = null; if (G.picLabels) G.picLabels(null); $('choices').classList.add('hidden'); $('choices').innerHTML = ''; var pn = $('panel'); if (pn) pn.classList.remove('choosing'); $('app').classList.remove('tight'); $('stage').style.height = ''; $('stage').style.aspectRatio = ''; }
   // who: whose face stands beside the question (a question to ourselves has none)
   G.choose = function (opts, q, who) { return act('c', hash((q || '') + '|' + opts.map(function (o) { return o.text || o; }).join('|')), function () { return chooseLive(opts, q, who); }); };
   function chooseLive(opts, q, who) {

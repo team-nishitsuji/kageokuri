@@ -17,7 +17,7 @@
 
   function live(name, c, tries) {
     var K = P[name], S = G.sheet(c.title), box = $('choices'); if (!S.on) { K.init(c, S); S.on = 1; }
-    G.hideChoices(); box.classList.remove('hidden'); $('panel').classList.add('choosing'); $('dialog').classList.remove('hidden');
+    G.hideChoices(); box.classList.remove('hidden'); $('panel').classList.add('choosing'); $('stage').classList.add('whole'); $('dialog').classList.remove('hidden');
     G.showFace(c.who); $('dialog').className = 'narr'; $('speaker').textContent = c.title; $('line').innerHTML = G.fmt(c.q); $('next').className = '';
     var t0 = Date.now(), at = performance.now(), puz = el('div', 'puz ' + name), row = el('div', 'puzrow'), go = el('button', 'go', c.go || 'これで決める');
     var note = el('button', 'sub', '手帳'), hint = el('button', 'sub', 'ひらめき ' + G.st.hints);
