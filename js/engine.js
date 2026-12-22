@@ -476,6 +476,12 @@
   function hideChoices() { $('stage').classList.remove('whole'); W.picFn = null; G.tapPic = null; if (G.picLabels) G.picLabels(null); $('choices').classList.add('hidden'); $('choices').innerHTML = ''; var pn = $('panel'); if (pn) pn.classList.remove('choosing'); $('app').classList.remove('tight'); $('stage').style.height = ''; $('stage').style.aspectRatio = ''; }
   // who: whose face stands beside the question (a question to ourselves has none)
   G.choose = function (opts, q, who) { return act('c', hash((q || '') + '|' + opts.map(function (o) { return o.text || o; }).join('|')), function () { return chooseLive(opts, q, who); }); };
+  // a moment with no puzzle in it: the player only decides how Nagi behaves. opts: [[button, [who | 'm' | 'n', line, options], ...], ...]
+  G.mood = async function (q, opts) {
+    var i = await G.choose(opts.map(function (o) { return o[0]; }), q);
+    for (var k = 1; k < opts[i].length; k++) { var l = opts[i][k]; if (l[0] === 'm') await G.m(l[1]); else if (l[0] === 'n') await G.n(l[1]); else await G.say(l[0], l[1], l[2]); }
+    return i;
+  };
   function chooseLive(opts, q, who) {
     var box = $('choices'); box.innerHTML = ''; box.classList.remove('hidden');
     $('dialog').classList.toggle('hidden', !q && !$('line').textContent);

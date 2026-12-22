@@ -292,9 +292,9 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
       G.pic('step');
       await say('nagi', '上から3段目。石井さんが踏み抜いた段を、小さな靴あとは、またいでいます。暗やみの中で、迷わずに。');
       G.pic(null);
-      await G.ask({ q: 'その人は、石井さんを傷つけるつもりはなかった。そう思える物は？', kind: 'clue', answer: ['c_pose'], pool: ['c_pose', 'c_deck', 'c_rec', 'c_step'], hint: '落ちた石井さんは、どんなかっこうで倒れていた？', wrong: 'それでは、わざとかどうかはわからない。' });
     });
     await say('nagi', '横向きに寝かせて、頭の下にハンカチ。……逃げるのをやめて、戻ってきて、手当てをしたんだ。');
+    await say('haru', 'だれだか、わからないけど。……その人、泣きながら結んだのかな。ハンカチのはし、ぬれてました。');
     await m('旧校舎をよく知っていて、けが人をほうっておけない人。……その人は、まだこの中にいる。');
     await say('tatsuo', '……石井さんを、奥の部屋へ運ぼう。床に寝かせとくのは、寒すぎる。');
     F('route', true); G.endExplore();
@@ -388,7 +388,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     ST.flower = true; G.pic('well');
     await m('大久保さんの白い菊を、ハルが受け取って、井戸のふちに、そっと置いた。');
     G.pic(null);
-    G.tl('19:32', '【1976年】旧音楽室の床が抜け、アキが旧物置へ落ちる');
+    G.tl('19:30', '【1976年】夜の練習のさなか、旧音楽室の床が抜け、アキが旧物置へ落ちる');
     F('found', true); G.endExplore();
   }
 
@@ -404,7 +404,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     await G.phase(async function () {
       await G.puzzle('blank', {
         title: '二十年前の夜', q: '空いた言葉をうめて、1976年11月23日の夜を語り直す。', pic: 'night', go: 'これで話す',
-        parts: ['19時32分。床が抜けて落ちたのは', { id: 'a', opts: ['岸本', 'アキ', '村上', '森田'] }, '。落ちた先は', { id: 'b', opts: ['旧1年教室', '旧用務員室', '旧物置'] }, '。20時10分の汽車に乗ったのは、アキのマフラーを巻いた', { id: 'c', opts: ['山口先生', '村上', '岸本', 'フミさん'] }, '。それを駅で見て、アキだと思いこんだのが', { id: 'd', opts: ['大久保さん', '山口先生', '森田'] }, '。二十年間、アキのお母さんにお金を送り続けたのは', { id: 'e', opts: ['アキ', '村上', '大久保さん', '岸本'] }, '。'],
+        parts: ['夜の練習のさなか、床が抜けて落ちたのは', { id: 'a', opts: ['岸本', 'アキ', '村上', '森田'] }, '。落ちた先は', { id: 'b', opts: ['旧1年教室', '旧用務員室', '旧物置'] }, '。20時10分の汽車に乗ったのは、アキのマフラーを巻いた', { id: 'c', opts: ['山口先生', '村上', '岸本', 'フミさん'] }, '。それを駅で見て、アキだと思いこんだのが', { id: 'd', opts: ['大久保さん', '山口先生', '森田'] }, '。二十年間、アキのお母さんにお金を送り続けたのは', { id: 'e', opts: ['アキ', '村上', '大久保さん', '岸本'] }, '。'],
         answer: { a: 'アキ', b: '旧物置', c: '岸本', d: '山口先生', e: '大久保さん' }, hint: 'お金は「旧校舎の補修費」から出ていた。駅のスケッチを描いた人の名前は、手紙にある。',
         soft: function (v) { if (v.e === 'アキ') return 'お母さんは、そう信じていた。……でも、アキさんは、汽車に乗っていない。'; if (v.c === '村上' || v.c === 'フミさん' || v.c === '山口先生') return '駅の後ろ姿は、女子生徒だった。合唱部の女子は、アキさんと、もうひとり。'; },
         wrong: function (v) { return G.PUZZLES.blank.wrongCount(this, v) + 'か所、話が合わない。手帳を見ながら、もう一度つなげよう。'; }
@@ -593,7 +593,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     c2: async function () { setup('c2'); if (!F('c2intro')) { F('c2intro', true); G.setTime('18:25'); W.place('nagi', 'k0', 972, 1); W.snapCam(); await m('歌を止めた人がいる。石井さんは、その人を追いかけて、階段から落ちた。……落とされた？'); } goal2(); await G.explore(); return 'c3'; },
     c3: async function () { setup('c3'); if (!F('c3intro')) { F('c3intro', true); G.setTime('18:50'); W.place('nagi', 'k0', 920, -1); W.snapCam(); await m('この校舎をよく知っている人。……二十年前に、ここにいた人だ。'); await m('合唱部には、アキさんのほかに、だれがいたんだろう。'); } goal3(); await G.explore(); return 'c4'; },
     c4: async function () { setup('c4'); if (!F('c4intro')) { F('c4intro', true); G.setTime('19:20'); W.place('nagi', 'k0', 924, 1); W.snapCam(); await m('石井さんが目を覚ました。……三浦先生の姿が、見えない。'); } goal4(); await G.explore(); return 'c5'; },
-    c5: async function () { setup('c5'); if (!F('c5intro')) { F('c5intro', true); G.setTime('19:45'); W.place('nagi', 'k0', 930, 1); W.snapCam(); await m('アキさんは、汽車に乗っていない。……それなら、どこに。'); await m('廊下のむこうに、だれかが立っている。白い花を、1本持って。'); } goal5(); await G.explore(); return 'c6'; },
+    c5: async function () { setup('c5'); if (!F('c5intro')) { F('c5intro', true); G.setTime('19:45'); W.place('nagi', 'k0', 930, 1); W.snapCam(); await m('アキさんは、汽車に乗っていない。……それなら、どこに。'); await say('haru', '……先輩。もし、アキさんがまだ、この中にいたら。'); await G.mood('ハルの懐中電灯が、小さくふるえている。', [['手をつなぐ', ['m', 'ハルの手は、冷たかった。たぶん、私の手も。'], ['haru', '……手をつなぐと、明かり、ふるえないですね。']], ['「こわかったら、外で待ってて」', ['haru', 'いやです。……二十年も待った人が、いるのに。'], ['m', 'ハルは、懐中電灯を持ちなおした。']], ['あの歌を、小さく口ずさむ', ['m', '覚えたばかりの節を、息だけで歌った。'], ['haru', '……聞こえてるかな。'], ['m', '廊下の板が、ひとつだけ鳴った。']]]); await m('廊下のむこうに、だれかが立っている。白い花を、1本持って。'); } goal5(); await G.explore(); return 'c6'; },
     c6: async function () { G.objective(''); await finale(); await epilogue(); return null; }
   };
   G.EP = { deduce: async function () { await ({ c2: deduce2, c3: deduce3, c4: deduce4, c5: deduce5 })[chap()](); } };
