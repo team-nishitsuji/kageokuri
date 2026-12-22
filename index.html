@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#08080a">
+<title>カゲオクリ ―灯坂高校事件ノート―</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<meta name="description" content="文化祭前夜、雨の校舎で事件が起きた。白いマフラーの女子高生が校内を歩いて手がかりを集め、うそを解く、モノトーンのドット絵推理アドベンチャー。全3話。">
+<meta property="og:title" content="カゲオクリ ―灯坂高校事件ノート―">
+<meta property="og:site_name" content="Team Nishitsuji">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://team-nishitsuji.github.io/kageokuri/">
+<meta property="og:description" content="文化祭前夜、雨の校舎で事件が起きた。白いマフラーの女子高生が校内を歩いて手がかりを集め、うそを解く、モノトーンのドット絵推理アドベンチャー。全3話。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://team-nishitsuji.github.io/kageokuri/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="カゲオクリ">
+<link rel="stylesheet" href="style.css?v=8be48b30">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="hud-left"><span id="hud-time">19:00</span><span id="hud-place"></span></div>
+    <div id="hud-trust" class="hidden" title="信用"></div>
+  </header>
+  <div id="stage">
+    <canvas id="screen" width="768" height="704"></canvas>
+    <div id="labels"></div>
+    <div id="flash"></div>
+    <div id="tip" class="hidden"></div>
+    <div id="roomname"></div>
+    <div id="caption" class="hidden"></div>
+    <div id="title" class="hidden"><h1>カゲオクリ</h1><p>灯坂高校事件ノート</p><p class="copy" id="copyright"></p></div>
+  </div>
+  <div id="objective" class="hidden"><b>目的</b><span id="obj-text"></span><canvas id="mini" width="120" height="40" title="校舎の地図"></canvas></div>
+  <section id="panel">
+    <div id="dialog" class="narr"><canvas id="face" width="32" height="32" class="hidden"></canvas><div id="dialog-body"><div id="speaker"></div><div id="line"></div></div><div id="next">▼</div></div>
+    <div id="choices" class="hidden"></div>
+    <div id="actbar" class="hidden">
+      <div id="acts"><button id="act" disabled></button><button id="act2" class="hidden"></button></div>
+      <nav id="nav">
+        <button data-nav="note">手帳<i id="note-new" class="hidden"></i></button>
+        <button data-nav="map">地図</button>
+        <button data-nav="hint">ひらめき <b id="hint-count">3</b></button>
+        <button data-nav="deduce" id="nav-deduce" class="hidden">推理する</button>
+      </nav>
+    </div>
+  </section>
+  <button id="save-btn">セーブ</button><button id="menu-btn" aria-label="メニュー">≡</button>
+</div>
+<div id="modal" class="hidden">
+  <div id="modal-box">
+    <div id="modal-head"><span id="modal-title"></span><button id="modal-close">とじる</button></div>
+    <div id="modal-tabs"></div>
+    <div id="modal-body"></div>
+    <div id="modal-foot"></div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="js/meta.js?v=8be48b30"></script>
+<script src="js/audio.js?v=8be48b30"></script>
+<script src="js/world.js?v=8be48b30"></script>
+<script src="js/old.js?v=8be48b30"></script>
+<script src="js/people6.js?v=8be48b30"></script>
+<script src="js/portraits.js?v=8be48b30"></script>
+<script src="js/pictures.js?v=8be48b30"></script>
+<script src="js/pics2.js?v=8be48b30"></script>
+<script src="js/pics3.js?v=8be48b30"></script>
+<script src="js/engine.js?v=8be48b30"></script>
+<script src="js/puzzles.js?v=8be48b30"></script>
+<script src="js/ep1.js?v=8be48b30"></script>
+<script src="js/ep2.js?v=8be48b30"></script>
+<script src="js/ep3.js?v=8be48b30"></script>
+<script>G.boot();</script>
+</body>
+</html>
