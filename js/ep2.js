@@ -11,8 +11,8 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
 
   // ------------------------------------------------------------------ cast
   G.CHARS = {
-    nagi: { name: '日野ナギ', short: 'ナギ' }, haru: { name: '小川ハル', short: 'ハル' }, kanae: { name: '七瀬カナエ', short: '七瀬' },
-    asahina: { name: '朝比奈先輩', short: '朝比奈先輩', low: true }, kurobe: { name: '黒部さん', short: '黒部さん', low: true }, miyamori: { name: '宮守先生', short: '宮守先生' },
+    nagi: { name: '日野ナギ', short: 'ナギ' }, haru: { name: '小川ハル', short: 'ハル' }, kanae: { name: '渡辺カナエ', short: '渡辺' },
+    asahina: { name: '佐藤先輩', short: '佐藤先輩', low: true }, kurobe: { name: '黒部さん', short: '黒部さん', low: true }, miyamori: { name: '三浦先生', short: '三浦先生' },
     morita: { name: '森田ケイ', short: '森田' }, okubo: { name: '大久保さん', short: '大久保さん', low: true }, ishii: { name: '石井刑事', short: '石井さん', low: true }, takagi: { name: '高木ミサ', short: '高木先輩' },
     mob1: { name: '2年の女子', short: 'お客さん' }, mob2: { name: 'お化け役の生徒', short: 'お化け役' }, mob3: { name: '1年の女子', short: 'お客さん' }, mob4: { name: '3年の男子', short: 'お客さん', low: true }
   };
@@ -23,14 +23,14 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
   G.PEOPLE = {
     nagi: { name: '日野ナギ', role: '2年・文化祭実行委員', desc: '私。二週間前の事件を解いてから、みんなに少しだけ頼られるようになった。' },
     haru: { name: '小川ハル', role: '1年・写真部', desc: '写真展の係。あの夜、屋上の人影を撮った。' },
-    takagi: { name: '高木ミサ', role: '3年・新聞部部長', desc: '桐生先生と一緒に、学校のお金のことを調べていた。' },
+    takagi: { name: '高木ミサ', role: '3年・新聞部部長', desc: '山口先生と一緒に、学校のお金のことを調べていた。' },
     morita: { name: '森田ケイ', role: '2年・新聞部副部長', desc: '耳にえんぴつ、肩にカメラ、「新聞部」の腕章。' },
-    kanae: { name: '七瀬カナエ', role: '2年・美術部', desc: 'クラスメイト。中庭で、美術部の似顔絵の店を出している。' },
-    asahina: { name: '朝比奈レン', role: '3年・演劇部部長', desc: '音楽室で影絵劇「影送りの王」を上演中。' },
+    kanae: { name: '渡辺カナエ', role: '2年・美術部', desc: 'クラスメイト。中庭で、美術部の似顔絵の店を出している。' },
+    asahina: { name: '佐藤レン', role: '3年・演劇部部長', desc: '音楽室で影絵劇「影送りの王」を上演中。' },
     okubo: { name: '大久保さん', role: '事務長', desc: '学校のお金と建物の係。この学校に30年いる。' },
-    ishii: { name: '石井刑事', role: '灯坂署の刑事・卒業生', desc: '26歳。桐生先生の教え子。' },
+    ishii: { name: '石井刑事', role: '刑事・この学校の卒業生', desc: '26歳。山口先生の教え子。' },
     kurobe: { name: '黒部さん', role: '用務員', desc: '鍵と掃除の番人。' },
-    miyamori: { name: '宮守先生', role: '養護教諭', desc: '保健室の先生。' }
+    miyamori: { name: '三浦先生', role: '養護教諭', desc: '保健室の先生。' }
   };
 
   G.CLUES = {
@@ -38,25 +38,25 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     c_rail: { name: 'さびた手すり', cat: '物', desc: '折れた所まで、中が真っ赤に【さびている】。新しい部品も、塗り直した跡もない。' },
     c_boxes: { name: '段ボールの山', cat: '物', desc: '延期になった文化祭の、二週間前のゴミ。折れた手すりの真下にあり、高木先輩を受け止めた。' },
     c_sheet: { name: 'ブルーシート', cat: '物', desc: '高木先輩にかぶせてあった。四すみに【石の重し】。風で飛んできた物ではない。' },
-    t_body: { name: '宮守先生の見立て', cat: '証言', desc: '体がひどく冷えていて、落ちてから【1時間半以上】たっている。スカートのポケットには生徒手帳だけで、【屋上の鍵はなかった】。' },
+    t_body: { name: '三浦先生の見立て', cat: '証言', desc: '体がひどく冷えていて、落ちてから【1時間半以上】たっている。スカートのポケットには生徒手帳だけで、【屋上の鍵はなかった】。' },
     t_okubo: { name: '大久保さんの話', cat: '証言', desc: '「勝手に入って落ちた事故」。屋上の手すりは【5月に直したばかり】だと言う。' },
     c_prog: { name: 'プログラム', cat: '物', desc: '影絵劇「影送りの王」　音楽室\n第1回　【10時25分】開演\n第2回　13時30分開演' },
     c_tape: { name: '影絵劇の音のテープ', cat: '物', desc: '開演の鐘と同時に回す。\n0分　開演の鐘\n4分　風の音\n【10分　雷（1回）】\n22分　カラスの声' },
-    t_late: { name: '朝比奈先輩の話', cat: '証言', desc: '第1回は、お客さんがなかなか入らず、予定より【5分おくれて】始めた。10時半から11時まで、舞台のそでにいた。' },
+    t_late: { name: '佐藤先輩の話', cat: '証言', desc: '第1回は、お客さんがなかなか入らず、予定より【5分おくれて】始めた。10時半から11時まで、舞台のそでにいた。' },
     t_twice: { name: 'お客さんの話', cat: '証言', desc: '第1回の影絵劇で、雷が【2回】鳴った。1回目のすぐあとに、もっと大きな、お腹にひびく音が「窓の外から」した。' },
     t_dark: { name: 'お化け役の生徒の話', cat: '証言', desc: '10時40分ごろ、【2年C組】のブレーカーが落ちた。用務員さんがはしごに登って直し、写真部の【ツインテールの子】が懐中電灯で照らしてくれた。' },
     t_haru: { name: 'ハルの話', cat: '証言', desc: '午前中は【写真展】の受付にずっと座っていた、と思う。' },
     t_kurobe: { name: '黒部さんの話', cat: '証言', desc: '午前中は呼ばれっぱなしで、どこに何時にいたか覚えていない。「電気を1か所、直した」。' },
-    t_miya: { name: '宮守先生の話', cat: '証言', desc: '10時半から11時すぎまで【保健室】。転んだ子の手当てをしていた。' },
+    t_miya: { name: '三浦先生の話', cat: '証言', desc: '10時半から11時すぎまで【保健室】。転んだ子の手当てをしていた。' },
     c_mphoto: { name: '森田の写真', cat: '物', desc: '森田くんが「10時40分に、中庭の店の人に撮ってもらった」という写真。影は写真の【左】へのびている。' },
     c_shade: { name: '影の見本', cat: '物', desc: 'ハルが中庭の外灯で作った見本。いつも同じ所から、北を向いて撮る。\n10時40分　影は左へ\n【11時30分　まっすぐ（太陽が一番高い）】\n12時20分　影は右へ' },
     c_receipt: { name: '焼け残りの領収書', cat: '物', desc: '焼却炉の灰の中にあった。「屋上手すり修繕　850,000円　【…タ建工】」。' },
     c_ash: { name: '大久保さんの袖', cat: '物', desc: 'グレーの背広の袖口に、白い【灰】がついている。' },
-    t_smoke: { name: '煙の話（宮守先生）', cat: '証言', desc: '【11時すぎ】、保健室の窓から、裏庭の焼却炉の煙が見えた。' },
+    t_smoke: { name: '煙の話（三浦先生）', cat: '証言', desc: '【11時すぎ】、保健室の窓から、裏庭の焼却炉の煙が見えた。' },
     t_roof: { name: '黒部さんの告白', cat: '証言', desc: '11月1日の夜【19時21分】、屋上に閉じこめられていた高木先輩を助けた。先輩は「記事になるまで黙っていて」と頼んだ。' },
     c_key: { name: '屋上の鍵の貸出簿', cat: '物', desc: '1日の貸出は高木 17:50、返却は【18:27】。16日の貸出は高木 10:20、返却は【10:47】。どちらも、高木先輩が鍵を返せたはずのない時刻。' },
     c_draft: { name: '号外の原稿', cat: '物', desc: '森田くんが手で書いた「号外　第47号」。【7のまん中に横棒】を引くくせがある。' },
-    t_kanae: { name: '七瀬の話', cat: '証言', desc: '森田くんの写真を撮ったのは私。ただし私の店番は【12時15分から】。森田くんは自分で腕章を外し、「外灯の柱は入れないで」と頼んだ。' },
+    t_kanae: { name: '渡辺の話', cat: '証言', desc: '森田くんの写真を撮ったのは私。ただし私の店番は【12時15分から】。森田くんは自分で腕章を外し、「外灯の柱は入れないで」と頼んだ。' },
     c_nega: { name: '裏向きのネガ', cat: '物', desc: '暗室の引き伸ばし機に、森田くんの写真のネガが【裏向き】のまま残っていた。焼いたのは12時半ごろ。' },
     c_last: { name: '最後の1枚', cat: '物', desc: '高木先輩のカメラに残っていた。折れる前の手すりと、屋上の床にのびた【誰かの影】。' }
   };
@@ -138,8 +138,8 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
         meet('kanae');
         if (F('d_out')) { await say('kanae', '似顔絵、あとで描いてあげる。マフラーは、ちゃんと白のまま残すから。'); return; }
         await say('kanae', '日野さん！ 見て、美術部の似顔絵の店。朝からけっこうお客さんが来てるの。');
-        await say('kanae', '私はさっき交代したばかり。桐生先生がいたら、「線が多い」って怒られそうな絵ばっかり描いてる。');
-        await m('七瀬さんが笑うのを、二週間ぶりに見た。');
+        await say('kanae', '私はさっき交代したばかり。山口先生がいたら、「線が多い」って怒られそうな絵ばっかり描いてる。');
+        await m('渡辺さんが笑うのを、二週間ぶりに見た。');
         await deliver('d_out');
       };
       A.asahina.talk = async function () {
@@ -153,7 +153,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
       A.ishii.talk = async function () {
         if (F('metIshii')) { await say('ishii', '……もう少し、見ていくよ。', { label: 'コートの男の人' }); return; }
         F('metIshii', true);
-        await m('長いコートの男の人が、花を持って、桐生先生の絵の前に立っている。');
+        await m('長いコートの男の人が、花を持って、山口先生の絵の前に立っている。');
         await say('ishii', '……ああ、すまない。じゃまだったかな。ここの卒業生でね。先生に、絵を教わったんだ。', { label: 'コートの男の人' });
         await say('ishii', '君、そのマフラー……。', { label: 'コートの男の人' });
         await say('nagi', 'え？');
@@ -180,8 +180,8 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
         G.clue('t_okubo');
       }, { c_rail: async function () { await say('okubo', '……古い所が残っていたのかもしれん。業者に聞いておく。'); await m('さっきは「直したばかり」と言っていたのに。'); } }, 'そんなことより、お客さんを裏庭に入れないでくれたまえ。');
       A.ishii.talk = menu('ishii', async function () {
-        await say('ishii', '驚かせてすまない。灯坂署の石井だ。今日は休みで、桐生先生に花を供えに来ただけなんだが……。');
-        await say('ishii', '桐生先生は、担任だった。手紙をやり取りしていてね。最後の手紙に、君のことが書いてあったよ。');
+        await say('ishii', '驚かせてすまない。警察の石井だ。今日は休みで、山口先生に花を供えに来ただけなんだが……。');
+        await say('ishii', '山口先生は、担任だった。手紙をやり取りしていてね。最後の手紙に、君のことが書いてあったよ。');
         await say('ishii', '署には知らせた。だが、文化祭の人ごみの中だ。応援が来るまで、俺ひとりで見るしかない。');
       }, { c_lock: async function () { await say('ishii', '鍵か。……続けてくれ。俺も同じことを考えていた。'); } }, 'なるほど。気づいたことがあったら、なんでも言ってくれ。');
       A.haru.talk = menu('haru', async function () {
@@ -272,7 +272,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
       A.miyamori.talk = menu('miyamori', async function () {
         await say('miyamori', '大久保さんを疑っているの？ ……そうねえ。');
         await say('miyamori', 'そういえば11時すぎに、窓から煙が見えたわ。裏庭の焼却炉。文化祭の日にゴミを燃やすなんて、めずらしいと思ったの。');
-        G.clue('t_smoke'); G.tl('11:05', '裏庭の焼却炉から煙（宮守先生）');
+        G.clue('t_smoke'); G.tl('11:05', '裏庭の焼却炉から煙（三浦先生）');
       }, { c_ash: async function () { await say('miyamori', '灰ね。……焼却炉のふたは重いから、袖をまくらないと、そうなるわ。'); }, c_receipt: async function () { await say('miyamori', '屋上の手すりの修理？ ……見たことないわ。保健室の上だもの、工事をすれば音でわかるはずよ。'); } });
       A.okubo.talk = menu('okubo', async function () {
         if (!G.has('c_ash')) { await say('okubo', '……まだ何か？'); await m('大久保さんが、書類の束をひっくり返した。……背広の袖口が、白い。ほこりじゃない。灰だ。'); G.clue('c_ash'); return; }
@@ -366,7 +366,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     await W.walk('nagi', 'yard', 630); ST.sheet = 'off'; ST.girlDown = true; SND.play('slide'); await G.wait(700);
     await say('nagi', '高木先輩！', { shake: true });
     await m('新聞部の部長、高木ミサ先輩。目を閉じたまま動かない。……でも、手首が、あたたかい。');
-    await say('nagi', '生きてる。ハル、宮守先生を呼んで。走って！');
+    await say('nagi', '生きてる。ハル、三浦先生を呼んで。走って！');
     await say('haru', 'は、はい！');
     await m('見上げると、屋上の手すりが折れて、ぶら下がっていた。');
     W.lookAt(560, 90); await G.wait(1800);
@@ -430,7 +430,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
   var WIT = ['t_late', 't_miya', 't_dark', 't_kurobe', 't_haru'];
   function goal3() {
     if (!F('t1040')) { G.objective('高木先輩が落ちた時刻を突き止める。3階の影絵劇で、何か音がしたらしい'); return; }
-    var left = []; if (!F('as1040')) left.push('朝比奈先輩'); if (!G.has('t_kurobe')) left.push('黒部さん'); if (!G.has('t_miya')) left.push('宮守先生'); if (!G.has('t_haru')) left.push('ハル'); if (!G.has('c_mphoto')) left.push('森田'); if (!F('okuboNo')) left.push('大久保さん');
+    var left = []; if (!F('as1040')) left.push('佐藤先輩'); if (!G.has('t_kurobe')) left.push('黒部さん'); if (!G.has('t_miya')) left.push('三浦先生'); if (!G.has('t_haru')) left.push('ハル'); if (!G.has('c_mphoto')) left.push('森田'); if (!F('okuboNo')) left.push('大久保さん');
     G.objective(left.length ? '10時40分にどこにいたかを聞く：' + left.join('、') : !F('sampled') ? '森田の写真を、写真展の「影の見本」と比べる' : !G.has('t_dark') ? '話だけでは足りない。10時40分ごろを見ていた生徒を探す' : '10時40分の居場所を、地図にまとめる（推理する）');
   }
   function ready3() { return !F('t1040') ? all(['c_prog', 'c_tape', 't_late', 't_twice']) : all(['t_miya', 't_dark', 't_kurobe', 't_haru', 'c_mphoto']) && F('sampled') && F('okuboNo') && F('as1040'); }
@@ -442,7 +442,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
           title: '落ちた時刻', q: '高木先輩が落ちたのは、何時何分ごろ？ 時計の針を合わせる。', start: '10:00', answer: '10:40', from: '10:00', to: '11:30',
           hint: 'プログラムの開演時刻、おくれた分、テープの雷までの分。3つを足してみよう。',
           soft: function (v) { return { '10:35': 'プログラムの10時25分に、テープの10分。……でも、朝の回は時間どおりに始まったんだっけ？', '10:30': '10時半は、朝の回が本当に始まった時刻だ。雷は、そこからテープの何分めだろう。', '10:25': 'それは、プログラムに書いてある開演時刻だ。' }[v]; },
-          wrong: 'その時刻だと、話が合わない。プログラム、朝比奈先輩の話、テープを、順番に見直そう。'
+          wrong: 'その時刻だと、話が合わない。プログラム、佐藤先輩の話、テープを、順番に見直そう。'
         });
       });
       F('t1040', true); G.tl('10:40', '影絵劇の雷が鳴り、高木先輩が屋上から落ちる');
@@ -468,7 +468,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
         wrong: function (v) { var c = G.PUZZLES.assign.wrongCount(this, v); return 'どこかがちがう。' + c + '人の居場所が、手帳の話と合わない。'; }
       });
     });
-    await say('nagi', 'ハルと黒部さんは、お化け屋敷。宮守先生は保健室。朝比奈先輩は舞台。森田くんは中庭で写真に写っていた。');
+    await say('nagi', 'ハルと黒部さんは、お化け屋敷。三浦先生は保健室。佐藤先輩は舞台。森田くんは中庭で写真に写っていた。');
     await say('nagi', '10時40分の居場所を言えないのは、ひとりだけ。');
     await m('大久保さん。……手すりは「直したばかり」だと言った人だ。');
     F('map1040', true); G.endExplore();
@@ -486,7 +486,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     SND.play('page'); G.pic('receipt');
     await n('「領収書　屋上手すり修繕　850,000円　…タ建工」', { label: 'つながった紙' });
     await say('nagi', '85万円……。でも、手すりはさびたままだった。');
-    await m('お金は払ったことになっているのに、工事はしていない。……桐生先生が見つけた、ポスターの代金と同じだ。');
+    await m('お金は払ったことになっているのに、工事はしていない。……山口先生が見つけた、ポスターの代金と同じだ。');
     G.clue('c_receipt'); goal4();
   }
   async function deduce4() {
@@ -540,7 +540,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     await say('okubo', 'ちがう！ それは、ちがう。10時半から11時まで、私はここで、あんたにお茶を出していたじゃないか！');
     await say('ishii', '……10時半から、11時？');
     await say('nagi', '落ちたのは、10時40分です。');
-    await say('ishii', '……本当だ。俺はその時間、ついたての向こうの応接で、この人と話していた。桐生先生の思い出話を。……くそ。俺が、この人のアリバイだ。');
+    await say('ishii', '……本当だ。俺はその時間、ついたての向こうの応接で、この人と話していた。山口先生の思い出話を。……くそ。俺が、この人のアリバイだ。');
     SND.tension(false);
     await m('見て、シートをかけて、立ち去った人。……でも、屋上にいたもうひとりは、別にいる。');
     G.tl('11:05', '大久保さんが高木先輩を見つけ、シートをかけて隠す'); F('okuboDone', true);
@@ -552,7 +552,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
   async function kurobeTells(again) {
     if (again) { await say('kurobe', '19時21分に、扉を開けた。ずぶぬれの高木くんが立っとった。……もっと早く、言うべきだった。'); return; }
     await say('kurobe', '……ナギくん。わしは、黙っとったことがある。');
-    await say('kurobe', '桐生先生が亡くなった、あの晩だ。モップを片づけて、屋上の戸じまりを見に上がったら、扉の向こうで、だれかがたたいとる。');
+    await say('kurobe', '山口先生が亡くなった、あの晩だ。モップを片づけて、屋上の戸じまりを見に上がったら、扉の向こうで、だれかがたたいとる。');
     await say('kurobe', '開けたら、ずぶぬれの高木くんだ。唇が真っ青でな。時計を見た。19時21分だった。');
     await m('19時08分。ハルの写真の、手を上げた人影。……あれは。');
     await say('nagi', 'どうして、言ってくれなかったんですか。');
@@ -575,7 +575,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     if (again === true) { await say('kanae', '私の店番は、12時15分から。まちがいないよ。腕時計を見て交代したもの。'); return; }
     if (G.has('t_kanae')) { await say('kanae', 'うん、この写真。……でも、なんだか変。どこが変なのかな。'); return; }
     await say('kanae', 'さっきまで、体育館へ絵を運んでたの。高木先輩のこと、今、聞いて……。');
-    await say('nagi', '七瀬さん。森田くんのこの写真、撮ったのはだれか知ってる？');
+    await say('nagi', '渡辺さん。森田くんのこの写真、撮ったのはだれか知ってる？');
     G.pic('mphoto');
     await say('kanae', 'あ、これ、私が撮ったやつだ。店番をしてたら、「記念に1枚」って頼まれて。');
     await say('nagi', '……店番は、何時から？');
@@ -587,7 +587,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
   }
   function goal5() {
     if (F('flip') && !G.has('c_nega')) { G.objective('写真を焼いた暗室で、証拠を探す'); return; }
-    var l = []; if (!G.has('t_roof')) l.push('3階の黒部さん'); if (!G.has('t_kanae')) l.push('2年B組の七瀬'); if (!G.has('c_key')) l.push('職員室の鍵の貸出簿'); if (!G.has('c_draft')) l.push('中庭の新聞部の机');
+    var l = []; if (!G.has('t_roof')) l.push('3階の黒部さん'); if (!G.has('t_kanae')) l.push('2年B組の渡辺'); if (!G.has('c_key')) l.push('職員室の鍵の貸出簿'); if (!G.has('c_draft')) l.push('中庭の新聞部の机');
     G.objective(l.length ? 'もうひとりを探す：' + l.join('、') : !F('flip') ? '森田の写真を、もう一度よく見る（推理する）' : !F('hands') ? '鍵の貸出簿の字を、くらべる（推理する）' : '石井さんに知らせて、屋上へ');
   }
   function ready5() { return !F('flip') && G.has('t_kanae') ? true : F('flip') && !F('hands') && all(['c_key', 'c_draft', 't_roof']) && G.has('c_nega'); }
@@ -599,7 +599,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
           title: '写真のおかしな所', q: 'この写真の中で、あるはずのない場所にある物は？ タップして示す。', pic: 'mphoto', any: true, answer: ['pocket', 'pencil'],
           areas: [{ id: 'pocket', x: 88, y: 72, w: 12, h: 13, name: '胸のポケット' }, { id: 'pencil', x: 104, y: 44, w: 9, h: 12, name: '耳のえんぴつ' }, { id: 'lamp', x: 41, y: 21, w: 7, h: 100, name: '外灯の柱' }, { id: 'arm', x: 109, y: 68, w: 8, h: 30, name: '袖' }, { id: 'armL', x: 82, y: 68, w: 6, h: 30, name: '袖' }, { id: 'shadow', x: 54, y: 78, w: 27, h: 56, name: '影' }, { id: 'win', x: 48, y: 28, w: 96, h: 14, name: '校舎の窓' }, { id: 'shoe', x: 88, y: 128, w: 26, h: 9, name: '靴' }],
           hint: '森田くん本人を思い出そう。シャツのポケットは、どちらの胸についていた？',
-          soft: function (v) { return { shadow: '影の向きは、見本とぴったり同じ。……だから困っている。影じゃなくて、森田くん自身を見てみよう。', lamp: '外灯の柱が、はしで切れている。七瀬さんに「入れないで」と頼んだ所だ。たしかに変だけど、これだけでは時刻はわからない。', arm: '腕章がない。自分で外したと、七瀬さんが言っていた。……どうして、字の書いてある物を外したんだろう。', armL: '腕章がない。自分で外したと、七瀬さんが言っていた。……どうして、字の書いてある物を外したんだろう。' }[v[0]]; },
+          soft: function (v) { return { shadow: '影の向きは、見本とぴったり同じ。……だから困っている。影じゃなくて、森田くん自身を見てみよう。', lamp: '外灯の柱が、はしで切れている。渡辺さんに「入れないで」と頼んだ所だ。たしかに変だけど、これだけでは時刻はわからない。', arm: '腕章がない。自分で外したと、渡辺さんが言っていた。……どうして、字の書いてある物を外したんだろう。', armL: '腕章がない。自分で外したと、渡辺さんが言っていた。……どうして、字の書いてある物を外したんだろう。' }[v[0]]; },
           wrong: 'そこは、おかしくない。森田くんの身につけている物を、ひとつずつ見てみよう。'
         });
       });
@@ -612,15 +612,15 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
         await G.puzzle('clock', {
           title: '本当の時刻', q: '写真をもとに戻した。この影は、本当は何時何分の影？', start: '11:30', answer: '12:20', from: '11:00', to: '13:30',
           hint: '影は11時半にまっすぐになり、その前と後ろで、左右がさかさまになる。10時40分は、11時半の何分前？',
-          soft: function (v) { return { '10:40': 'それは、裏返しの写真にだまされていたときの答えだ。', '12:15': '12時15分は、七瀬さんの店番が始まった時刻。写真を撮ったのは、そのあとだ。影から、もっとはっきり決められるはず。', '11:30': '11時半なら、影はまっすぐ奥へのびる。この影は、右へかたむいている。' }[v]; },
+          soft: function (v) { return { '10:40': 'それは、裏返しの写真にだまされていたときの答えだ。', '12:15': '12時15分は、渡辺さんの店番が始まった時刻。写真を撮ったのは、そのあとだ。影から、もっとはっきり決められるはず。', '11:30': '11時半なら、影はまっすぐ奥へのびる。この影は、右へかたむいている。' }[v]; },
           wrong: '影の見本を思い出そう。11時半をまん中にして、10時40分と、ちょうど反対がわになる時刻は？'
         });
       });
       F('flip', true);
-      G.pic('mtrue'); await say('nagi', '10時40分は、11時半の50分前。反対がわは、50分あと。……12時20分。七瀬さんが店番をしていた時刻だ。');
+      G.pic('mtrue'); await say('nagi', '10時40分は、11時半の50分前。反対がわは、50分あと。……12時20分。渡辺さんが店番をしていた時刻だ。');
       G.pic(null);
       await m('10時40分に、森田くんは中庭にいなかった。太陽の影が、はじめは犯人の味方をしていたんだ。');
-      G.tl('12:20', '七瀬が中庭で森田の写真を撮る（本当の時刻）');
+      G.tl('12:20', '渡辺が中庭で森田の写真を撮る（本当の時刻）');
       await m('写真が裏返しだという証拠がほしい。焼いた所……12時半すぎ、暗室は「使用中」だった。');
       goal5(); return;
     }
@@ -655,7 +655,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     await say('morita', '……冗談だろ。10時40分、僕は中庭にいた。写真を見ただろ？ 影の向きも合ってたって、小川さんが言ったじゃないか。');
     await G.phase(async function () {
       await G.ask({ q: '「写真がある」という森田くんに、つきつける物は？', kind: 'clue', answer: ['c_nega'], pool: ['c_nega', 't_kanae', 'c_shade', 'c_key'], who: 'morita', hint: '写真が裏返しに焼かれたことを、動かぬ形で残している物は？',
-        soft: { t_kanae: '七瀬さんは忙しかったんだ。時間なんて、勘ちがいするよ。' }, wrong: 'それが、僕の写真と何の関係があるの？' });
+        soft: { t_kanae: '渡辺さんは忙しかったんだ。時間なんて、勘ちがいするよ。' }, wrong: 'それが、僕の写真と何の関係があるの？' });
       G.pic('nega');
       await say('nagi', '暗室の引き伸ばし機に、ネガが裏向きのまま残っていた。あの写真は、左右が逆なんだ。');
       G.pic('mtrue');
@@ -716,9 +716,9 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     W.place('nagi', 'shokuin', 226, 1); W.place('haru', 'shokuin', 210, 1); W.follow('nagi'); W.snapCam(); G.setTime('18:40');
     await G.caption('片づけの終わった校舎', '18:40', 1800);
     SND.play('ring'); await G.wait(1500);
-    await say('nagi', 'はい、灯坂高校です。……宮守先生！');
-    await say('miyamori', '高木さん、目を覚ましたわ。骨は折れているけど、もうだいじょうぶ。あなたたちに、伝えてほしいって。', { label: '宮守先生（電話）', noface: true });
-    await say('miyamori', '「いい写真だった。でも、手を振ってるの、気づいてほしかったな」……ですって。笑ってたわよ。', { label: '宮守先生（電話）', noface: true });
+    await say('nagi', 'はい、札幌第四高校です。……三浦先生！');
+    await say('miyamori', '高木さん、目を覚ましたわ。骨は折れているけど、もうだいじょうぶ。あなたたちに、伝えてほしいって。', { label: '三浦先生（電話）', noface: true });
+    await say('miyamori', '「いい写真だった。でも、手を振ってるの、気づいてほしかったな」……ですって。笑ってたわよ。', { label: '三浦先生（電話）', noface: true });
     await say('haru', '……ごめんなさい。ごめんなさい、先輩。');
     if (F('wave')) await say('haru', '先輩、言ってくれましたよね。「手を振ってるね」って。……ほんとに、振ってたんだ。');
     else await say('haru', '雨でぶれたんじゃ、なかったんだ。……ちゃんと、私に振ってたんだ。');
@@ -728,7 +728,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     await m('ハルが、屋上へ向かって、大きく手を振った。二週間おくれの返事。私も、並んで手を振った。');
     W.place('ishii', 'c0', 100, -1); await W.walk('ishii', 'out', 62);
     await say('ishii', '……ここにいたのか。ふたりとも、今日はありがとう。');
-    await say('ishii', 'ひとつ、気になることがあってね。真柴が言っていた。印刷代のやり方は、大久保に教わったんだと。');
+    await say('ishii', 'ひとつ、気になることがあってね。村上が言っていた。印刷代のやり方は、大久保に教わったんだと。');
     await say('ishii', 'それと、焼却炉の灰から、もう1枚出てきた。「旧校舎　補修費」。毎月同じ金額で、二十年続いている。');
     await say('nagi', '旧校舎は、二十年前から閉まってるはずです。もうすぐ、取り壊しになるって。');
     await say('ishii', 'ああ。……俺の姉も、あそこで歌っていたんだ。二十年前の、合唱部で。');
@@ -749,15 +749,15 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
   var SP = [];
   function spot(o) { SP.push(o); }
   spot({ id: 'ghost', area: 'iinkai', x: 222, y: 162, h: 26, w: 34, label: '写真展', when: function () { return F('photos'); }, use: async function () { G.pic('roof'); await m(G.has('t_roof') ? '19時08分。手を振っていたのは、閉じこめられた高木先輩だった。' : '「屋上の幽霊」。19時08分、屋上で手を上げている人影。……だれなんだろう。'); } });
-  spot({ id: 'choir', area: 'r2b', x: 304, y: 160, h: 26, w: 40, label: '桐生先生の絵', when: function () { return true; }, use: async function () {
+  spot({ id: 'choir', area: 'r2b', x: 304, y: 160, h: 26, w: 40, label: '山口先生の絵', when: function () { return true; }, use: async function () {
     G.pic('choir');
-    await m('「合唱　1976−1996」。桐生先生が、二十年かけて描いて、とうとう仕上げなかった絵。');
+    await m('「合唱　1976−1996」。山口先生が、二十年かけて描いて、とうとう仕上げなかった絵。');
     await m('古い音楽室で、4人の生徒が歌っている。ひとりだけ、白いマフラーを巻いた女の子。……私のと、よく似ている。');
   } });
   spot({ id: 'desk2b', area: 'r2b', x: 304, h: 18, w: 16, label: '受付の机', when: function () { return chap() === 'c1'; }, use: async function () {
-    if (F('d_r2b')) { await m('桐生先生の絵の部屋。机の上に、白い花とプログラム。'); return; }
-    if (!F('photos')) { await m('2年B組は、桐生先生の絵の展示。……先に、ハルの所へ行こう。'); return; }
-    await m('桐生先生の絵をならべた部屋。受付の机に、だれかの花が置いてある。');
+    if (F('d_r2b')) { await m('山口先生の絵の部屋。机の上に、白い花とプログラム。'); return; }
+    if (!F('photos')) { await m('2年B組は、山口先生の絵の展示。……先に、ハルの所へ行こう。'); return; }
+    await m('山口先生の絵をならべた部屋。受付の机に、だれかの花が置いてある。');
     await m('先生。文化祭、できましたよ。……プログラムを、花のとなりに置いた。');
     await deliver('d_r2b');
   } });
@@ -786,7 +786,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
   // music room
   spot({ id: 'prog', area: 'c2', x: 408, y: 104, h: 10, w: 10, label: '影絵劇の看板', when: inCh('c1', 'c3', 'c4', 'c5'), use: async function () { await m('「影送りの王　第1回 10時25分　第2回 13時30分」。私が配っているプログラムと同じだ。'); if (chap() !== 'c1') G.clue('c_prog'); } });
   spot({ id: 'deck', area: 'ongaku', x: 428, h: 14, label: 'カセットデッキ', when: inCh('c3', 'c4', 'c5'), use: async function () {
-    await m('影絵劇の音のテープ。ケースのカードに、朝比奈先輩の細かい字で、音の順番が書いてある。');
+    await m('影絵劇の音のテープ。ケースのカードに、佐藤先輩の細かい字で、音の順番が書いてある。');
     await n('0分　開演の鐘\n4分　風の音\n10分　雷（1回）\n22分　カラスの声', { label: 'テープのカード' });
     await m('雷は、1回だけ。鐘が鳴ってから、ちょうど10分。');
     G.clue('c_tape');
@@ -850,7 +850,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     G.pic(null); await say('okubo', '……業者が、手を抜いたのかもしれん。私は、知らんよ。');
     SND.tension(false);
     await m('大久保さんは、早足で職員室へ戻っていった。'); W.hide('okubo');
-    await say('ishii', '……日野さん。桐生先生が、手紙に君のことを書いていたよ。「よく見ている子だ」と。');
+    await say('ishii', '……日野さん。山口先生が、手紙に君のことを書いていたよ。「よく見ている子だ」と。');
     await say('ishii', '15時には、生徒を帰さなきゃならない。それまで、力を貸してくれないか。俺は署と連絡をとりながら、病院のほうも確かめる。');
     await say('nagi', '……はい。');
     G.endExplore();
@@ -863,9 +863,9 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
       setup('c1');
       if (!F('intro')) {
         W.place('nagi', 'iinkai', 188, 1); W.snapCam(); G.setTime('12:30'); SND.play('crowd');
-        await G.caption('1996年11月16日（土）　二週間おくれの文化祭\n灯坂高校', '12:30', 2600);
+        await G.caption('1996年11月16日（土）　二週間おくれの文化祭\n札幌第四高校', '12:30', 2600);
         await m('よく晴れた。あの大雨の夜が、うそみたいだ。');
-        await m('桐生先生の事件で延期になった文化祭が、今日、やっと開かれた。一日だけの、小さな文化祭。');
+        await m('山口先生の事件で延期になった文化祭が、今日、やっと開かれた。一日だけの、小さな文化祭。');
         await m('実行委員の仕事は、午後のプログラムを配ること。……その前に、ハルの写真展を見ていこう。');
         F('intro', true);
       }
@@ -881,7 +881,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
         await say('miyamori', '高木さん！ 聞こえる？ ……息がある。脈もある。だいじょうぶ、助かるわ！', { shake: true });
         W.place('ishii', 'yard', 588, 1); await W.walk('ishii', 'yard', 650, { run: true });
         await say('ishii', '警察だ。救急車は呼んだ。みんな、少し下がって。', { label: 'コートの男の人' });
-        await m('桐生先生の絵を見ていた人だ。……刑事さん、だったんだ。');
+        await m('山口先生の絵を見ていた人だ。……刑事さん、だったんだ。');
         W.place('okubo', 'yard', 588, 1); await W.walk('okubo', 'yard', 684, { run: true });
         await say('okubo', 'なんてことだ……。古い手すりの、事故です。ええ、事故ですよ。', { label: '事務長' });
         SND.play('siren'); G.setTime('13:00'); await G.wait(1400);
@@ -925,10 +925,10 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
   G.deduceReady = function () { var c = chap(); return c === 'c2' ? all(['c_lock', 'c_rail', 'c_boxes', 'c_sheet', 't_body', 't_okubo']) : c === 'c3' ? ready3() : c === 'c4' ? all(['c_receipt', 'c_ash', 't_smoke']) : c === 'c5' ? ready5() : false; };
   G.hintFn = function () {
     var c = chap();
-    if (c === 'c2') return !F('roofKey') ? '屋上へ行くには、鍵を持つ人の力がいる。3階の黒部さんに話を聞こう。' : '裏庭の段ボールとシート、屋上の手すり。それから、宮守先生と大久保さんの話。';
-    if (c === 'c3') return !F('t1040') ? '3階で、朝の影絵劇を見たお客さんを探そう。音楽室の看板、カセットデッキ、朝比奈先輩の話も。' : !F('sampled') ? '森田くんの写真を持って、写真展の「影の見本」へ行こう。' : 'ハルと黒部さんの話は、はっきりしない。ふたりを同じ場所で見た生徒が、2階にいる。';
+    if (c === 'c2') return !F('roofKey') ? '屋上へ行くには、鍵を持つ人の力がいる。3階の黒部さんに話を聞こう。' : '裏庭の段ボールとシート、屋上の手すり。それから、三浦先生と大久保さんの話。';
+    if (c === 'c3') return !F('t1040') ? '3階で、朝の影絵劇を見たお客さんを探そう。音楽室の看板、カセットデッキ、佐藤先輩の話も。' : !F('sampled') ? '森田くんの写真を持って、写真展の「影の見本」へ行こう。' : 'ハルと黒部さんの話は、はっきりしない。ふたりを同じ場所で見た生徒が、2階にいる。';
     if (c === 'c4') return '裏庭の焼却炉、職員室の大久保さんの服、保健室の窓から見えた物。この3つ。';
-    if (c === 'c5') return !F('flip') ? (G.has('t_kanae') ? '森田くんの写真を、もう一度よく見よう。右下の「推理する」から。' : '森田くんの写真を撮ったのは、だれだろう。2年B組の七瀬さんに聞いてみよう。') : !G.has('c_nega') ? '写真を裏返しに焼いた機械は、暗室にある。' : '鍵の貸出簿と、森田くんの原稿。どちらも手で書いた字だ。';
+    if (c === 'c5') return !F('flip') ? (G.has('t_kanae') ? '森田くんの写真を、もう一度よく見よう。右下の「推理する」から。' : '森田くんの写真を撮ったのは、だれだろう。2年B組の渡辺さんに聞いてみよう。') : !G.has('c_nega') ? '写真を裏返しに焼いた機械は、暗室にある。' : '鍵の貸出簿と、森田くんの原稿。どちらも手で書いた字だ。';
     return null;
   };
   G.CHNAME = { c1: '二週間おくれの文化祭', c2: '折れた手すり', c3: '雷が2回', c4: 'シートをかけた人', c5: '影は反対を向く', c6: '屋上の影' };

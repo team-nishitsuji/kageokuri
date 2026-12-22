@@ -51,7 +51,10 @@
   }
   G.act = act; G.hash = hash;
   G.sheet = function (k) { var a = G.st.sheets = G.st.sheets || {}; return a[k] = a[k] || {}; };   // a half-filled answer, kept in the save
-  function parseSave(t) { try { var s = JSON.parse(t || 'null'); return s && s.v === 2 && s.ep && s.base ? s : null; } catch (e) { return null; } }
+  // some people and the school were given names that are easier to read; notes inside older saves are brought up to date
+  var RENAMED = [['真柴透', '村上健一'], ['真柴', '村上'], ['宮守', '三浦'], ['桐生', '山口'], ['朝比奈', '佐藤'], ['七瀬', '渡辺'], ['辰夫', '正男'], ['灯坂高校', '札幌第四高校']];
+  function renamed(t) { return t && RENAMED.reduce(function (s, r) { return s.split(r[0]).join(r[1]); }, t); }
+  function parseSave(t) { t = renamed(t); try { var s = JSON.parse(t || 'null'); return s && s.v === 2 && s.ep && s.base ? s : null; } catch (e) { return null; } }
   G.slot = function (i) { return parseSave(get(slotKey(i))); };
   G.slots = function () { var a = []; for (var i = 1; i <= SLOTS; i++) a.push(G.slot(i)); return a; };
   G.writeSlot = function (i) {
@@ -62,7 +65,7 @@
   // the automatic save of an episode; an older version of the game kept only the plain state
   G.autoSave = function (ep) {
     var s = parseSave(get(autoKey(ep))); if (s) return s;
-    try { var o = JSON.parse(get('kageokuri.' + ep + '.v1') || 'null'); if (o && o.chapter) return { v: 2, ep: ep, time: o.time, ch: o.chapter, title: '', clues: o.clues.length, at: 0, base: JSON.stringify(o), trig: null, log: [] }; } catch (e) { }
+    try { var o = JSON.parse(renamed(get('kageokuri.' + ep + '.v1')) || 'null'); if (o && o.chapter) return { v: 2, ep: ep, time: o.time, ch: o.chapter, title: '', clues: o.clues.length, at: 0, base: JSON.stringify(o), trig: null, log: [] }; } catch (e) { }
     return null;
   };
   G.clearSave = function (ep) { del(autoKey(ep || G.ep)); del('kageokuri.' + (ep || G.ep) + '.v1'); };
@@ -413,13 +416,19 @@
   G.isRead = function (id) { return !!readIds[id]; };
   function markRead(id) { if (readIds[id] || !G.ep) return; readIds[id] = 1; put('kageokuri.read.' + G.ep + '.v1', Object.keys(readIds).join(' ')); }
   function holdMs(t) { return Math.round(Math.max(400, Math.min(3600, t.replace(/[\s。、…・―「」『』（）？！?!〜～:]/g, '').length * 62))); }
+  // how to read each name: beside the speaker the first time they talk in an episode, and always in the notebook
+  G.YOMI = { nagi: 'ひの', mashiba: 'むらかみ けんいち', asahina: 'さとう', kanae: 'わたなべ', kurobe: 'くろべ', miyamori: 'みうら', haru: 'おがわ', kiryu: 'やまぐち かずお', takagi: 'たかぎ', morita: 'もりた', okubo: 'おおくぼ', ishii: 'いしい', tatsuo: 'もりた', aki: 'みずの', fumi: 'みずの' };
+  function firstTalk(who, ch, opt) {
+    var met = G.st.met = G.st.met || {}, y = G.YOMI[who]; if (!ch || !y || opt.label || met[who] || /（/.test(ch.name)) return '';
+    met[who] = 1; return '（' + y.split(' ')[0] + '）';
+  }
   G.say = function (who, text, opt) {
     opt = opt || {};
-    var id = hash((who || '') + '|' + text), ch = who && G.CHARS[who], full = fmt(text);
+    var id = hash((who || '') + '|' + text), ch = who && G.CHARS[who], full = fmt(text), yomi = firstTalk(who, ch, opt);
     function dress() {
       hideChoices(); $('dialog').classList.remove('hidden'); $('actbar').classList.add('hidden');
       $('dialog').className = who === 'm' ? 'mono' : !who ? 'narr' : '';
-      $('speaker').textContent = opt.label || (who === 'm' ? '' : ch ? ch.name : '');
+      $('speaker').textContent = opt.label || (who === 'm' ? '' : ch ? ch.name + yomi : '');
       showFace(opt.noface ? null : who);
       W.talker = (who && W.actors[who] && who !== 'nagi') ? who : null;
     }
@@ -560,7 +569,7 @@
         } else if (tab === 2) {
           Object.keys(G.PEOPLE).forEach(function (k) {
             if (!G.st.people[k]) return; var P = G.PEOPLE[k];
-            body.appendChild(card('<h4><span>' + esc(P.name) + '</span><small>' + esc(P.role) + '</small></h4><p>' + fmt(P.desc) + (G.st.people[k].length ? '<br><span class="dim">・' + G.st.people[k].map(esc).join('<br>・') + '</span>' : '') + '</p>'));
+            body.appendChild(card('<h4><span>' + esc(P.name) + (G.YOMI[k] ? '<i class="yomi">' + G.YOMI[k] + '</i>' : '') + '</span><small>' + esc(P.role) + '</small></h4><p>' + fmt(P.desc) + (G.st.people[k].length ? '<br><span class="dim">・' + G.st.people[k].map(esc).join('<br>・') + '</span>' : '') + '</p>'));
           });
         } else {
           var tl = G.st.timeline.slice().sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : 0; });
@@ -675,7 +684,7 @@
   (function () { var el = $('copyright'); if (el) el.textContent = G.copyright(); })();
   G.about = function () {
     openModal('このゲームについて', null, function (body) {
-      body.appendChild(card('<h4><span>カゲオクリ ―灯坂高校事件ノート―</span></h4><p>' + esc(G.copyright()) + '</p><p>このゲームの文章・絵・音・プログラムの無断転載、再配布、改変しての配布を禁止します。</p><p>ゲーム実況・配信・スクリーンショットの投稿は歓迎します。そのときは作品名を添えてください。</p>'));
+      body.appendChild(card('<h4><span>カゲオクリ ―札幌第四高校事件ノート―</span></h4><p>' + esc(G.copyright()) + '</p><p>このゲームの文章・絵・音・プログラムの無断転載、再配布、改変しての配布を禁止します。</p><p>ゲーム実況・配信・スクリーンショットの投稿は歓迎します。そのときは作品名を添えてください。</p><p>この物語はフィクションです。登場する人物・学校・団体・事件は、実在のものとは関係ありません。</p>'));
     });
   };
   $('menu-btn').addEventListener('click', function () { SND.init(); if ($('modal').classList.contains('hidden')) G.menu(); });

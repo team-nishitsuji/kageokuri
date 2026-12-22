@@ -180,3 +180,5 @@ button { font-family: inherit; }
 #choices .story .gap.on { border-color: var(--hi); background: #37373f; }
 .opts { display: flex; flex-wrap: wrap; gap: 5px; }
 #choices .opts button { padding: 8px 10px; }
+
+.yomi { font-style: normal; font-size: 11px; color: var(--dim); margin-left: 6px; white-space: nowrap; }

@@ -1,8 +1,8 @@
-# カゲオクリ ―灯坂高校事件ノート―
+# カゲオクリ ―札幌第四高校事件ノート―
 
-1996年、文化祭前夜。雨の校舎で事件が起きた。白いマフラーの女子高生・日野ナギが、断面図のようにつながった校舎を歩き回り、手がかりと証言から真相を解く、モノトーンのドット絵の推理アドベンチャーです。全3話。
+1996年の札幌、文化祭前夜。雨の校舎で事件が起きた。白いマフラーの女子高生・日野ナギが、断面図のようにつながった校舎を歩き回り、手がかりと証言から真相を解く、モノトーンのドット絵の推理アドベンチャーです。全3話。
 
-A monochrome pixel-art mystery adventure set in a Japanese high school in 1996. 3 episodes. In Japanese.
+A monochrome pixel-art mystery adventure set in a high school in Sapporo, Japan, in 1996. 3 episodes. In Japanese.
 
 ## 遊び方
 
@@ -16,6 +16,8 @@ https://team-nishitsuji.github.io/kageokuri/
 - パソコンではキーボードでも遊べます（← → で歩く、↑ ↓ で階段やドア、スペースで調べる、M で地図、N で手帳）。
 
 **プログラムのファイルには、事件の答えと結末が書かれています。** 先に遊ぶことをおすすめします。
+
+この物語はフィクションです。登場する人物・学校・団体・事件は、実在のものとは関係ありません。
 
 ## 権利
 
