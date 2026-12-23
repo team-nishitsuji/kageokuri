@@ -63,7 +63,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
 
   // ------------------------------------------------------------------ helpers
   function clampX(area, x) { var ar = W.AREAS[area]; return Math.max(ar.x0, Math.min(ar.x1, x)); }
-  function stop() { A.nagi.path = []; A.nagi.onArrive = null; }
+  function stop() { W.halt(A.nagi); }
   function interlude(fn) {
     var p = A.nagi, path = p.path, cb = p.onArrive; p.path = []; p.onArrive = null;
     G.runAction(async function () { await fn(); if (G.exploring && !p.path.length) { p.path = path; p.onArrive = cb; } });

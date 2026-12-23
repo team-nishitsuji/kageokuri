@@ -115,12 +115,36 @@
     var out = [];
     for (i = 1; i < chain.length; i++) {
       var a = nodes[chain[i - 1]], b = nodes[chain[i]];
-      if (a.p && a.p === b.p && a.end !== b.end) { var mid = a.p.pts.slice(); if (a.end === 'b') mid.reverse(); mid.forEach(function (m) { out.push({ x: m.x, y: m.y }); }); }
-      out.push({ x: b.x, y: AREAS[b.area].y, area: b.area });
+      if (a.p && a.p === b.p && a.end !== b.end) {
+        // stairs and doors: one piece that is always walked to one of its two ends (see W.route)
+        var mid = a.p.pts.slice(); if (a.end === 'b') mid.reverse();
+        out = out.concat(segment([{ x: a.x, y: AREAS[a.area].y, area: a.area }].concat(mid, [{ x: b.x, y: AREAS[b.area].y, area: b.area }]), 1));
+      } else out.push({ x: b.x, y: AREAS[b.area].y, area: b.area });
     }
     return out;
   }
   W.findPath = findPath;
+  // the points of a flight of stairs (or a doorway) from number `from` on, each remembering the whole flight
+  function segment(pts, from) { var o = []; for (var i = from; i < pts.length; i++) { var q = { x: pts[i].x, y: pts[i].y, seg: pts, i: i }; if (pts[i].area) q.area = pts[i].area; o.push(q); } return o; }
+  // on the stairs or in a doorway there are only two ways: on to the end, or back to the start
+  function ways(a) {
+    var w = a.path[0]; if (!w || !w.seg) return null;
+    var back = w.seg.map(function (q) { return { x: q.x, y: q.y, area: q.area }; }).reverse();
+    return [segment(w.seg, w.i), segment(back, back.length - w.i)];
+  }
+  W.onStairs = function (a) { return !!(a.path[0] && a.path[0].seg); };
+  // the way to a new place from wherever someone is, also in the middle of the stairs. Every new destination goes through here.
+  W.route = function (a, area, x) {
+    var ws = ways(a), best = null, bl = Infinity;
+    if (!ws) return findPath({ area: a.area, x: a.x }, { area: area, x: x });
+    ws.forEach(function (w) {
+      var e = w[w.length - 1], r = findPath({ area: e.area, x: e.x }, { area: area, x: x }); if (!r) return;
+      var p = w.concat(r), l = W.pathLength(a, p); if (l < bl) { bl = l; best = p; }
+    });
+    return best;
+  };
+  // give up the destination: stop on the floor at once, or walk off the stairs first
+  W.halt = function (a) { var ws = ways(a); a.onArrive = null; a._keyWalk = false; a.path = ws ? (W.pathLength(a, ws[0]) <= W.pathLength(a, ws[1]) ? ws[0] : ws[1]) : []; };
   W.pathLength = function (a, p) { var L = 0, x = a.x, y = a.y; (p || []).forEach(function (w) { L += Math.hypot(w.x - x, w.y - y); x = w.x; y = w.y; }); return L; };
 
   // ------------------------------------------------------------------ actors
@@ -128,13 +152,13 @@
   var actors = W.actors = {};
   W.addActor = function (id, spec) { actors[id] = { id: id, spec: spec, area: 'c0', x: 100, y: base(0) - 1, facing: 1, path: [], moving: false, dist: 0, visible: false, speed: 74, pose: null, idle: Math.random() * 6 }; return actors[id]; };
   W.place = function (id, area, x, facing) {
-    var a = actors[id]; a.area = area; a.x = x; a.y = AREAS[area].y; a.path = []; a.moving = false; a.visible = true; a.pose = null;
+    var a = actors[id]; a.area = area; a.x = x; a.y = AREAS[area].y; a.path = []; a._keyWalk = false; a.moving = false; a.visible = true; a.pose = null;
     if (facing) a.facing = facing;
   };
   W.hide = function (id) { actors[id].visible = false; actors[id].path = []; };
   W.walk = function (id, area, x, opts) {
     var a = actors[id]; opts = opts || {};
-    var p = findPath({ area: a.area, x: a.x }, { area: area, x: x });
+    var p = W.route(a, area, x);
     return new Promise(function (resolve) {
       if (!p) { resolve(false); return; }
       if (W.instant && W.instant()) { W.place(id, area, x, x >= a.x ? 1 : -1); resolve(true); return; }   // a save being loaded
@@ -631,7 +655,7 @@
   };
   W.where = function (a) {
     a = a || actors.nagi; var ar = AREAS[a.area];
-    if (a.path.length && a.path[0] && !a.path[0].area) return '階段';
+    if (a.path[0] && a.path[0].seg && a.path[0].seg.length > 2) return '階段';
     return ar ? ar.name : '';
   };
 })();

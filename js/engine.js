@@ -247,6 +247,7 @@
       actTarget = st[0]; act2Target = st[1] || null;
     }
     b2.classList.toggle('hidden', !act2Target);
+    $('pad-up').classList.toggle('on', !!vertTarget(1)); $('pad-down').classList.toggle('on', !!vertTarget(-1));
     if (act2Target) b2.innerHTML = '<small>階段</small>' + esc(act2Target.label);
     if (actTarget) { b.disabled = false; b.innerHTML = '<small>' + (actTarget.kind === 'npc' ? '話す' : actTarget.kind === 'stair' ? '階段' : '調べる') + '</small>' + esc(actTarget.label); }
     else { b.disabled = true; b.innerHTML = '<small>移動</small>行きたい所をタップ'; }
@@ -256,9 +257,9 @@
 
   // ------------------------------------------------------------------ moving the heroine
   G.goTo = function (area, x, opts) {
-    var p = W.actors.nagi, path = W.findPath({ area: p.area, x: p.x }, { area: area, x: x });
+    var p = W.actors.nagi, path = W.route(p, area, x);
     if (!path) return false;
-    p.path = path; p.run = W.pathLength(p, path) > 110 || (opts && opts.run); p.onArrive = opts && opts.then || null;
+    p._keyWalk = false; p.path = path; p.run = W.pathLength(p, path) > 110 || (opts && opts.run); p.onArrive = opts && opts.then || null;
     G.dest = { x: Math.round(x), y: W.AREAS[area].y + 1, t: performance.now() };
     return true;
   };
@@ -292,7 +293,7 @@
   };
   function setMode() {
     var talking = G.busy > 0 || !G.exploring;
-    $('actbar').classList.toggle('hidden', talking);
+    $('actbar').classList.toggle('hidden', talking); if (talking && releaseKeys) releaseKeys();
     $('dialog').classList.toggle('hidden', !talking);
     $('nav-deduce').classList.toggle('hidden', !(G.exploring && G.deduceReady && G.deduceReady()));
     $('note-new').classList.toggle('hidden', !Object.keys(G.st ? G.st.newClues : {}).length);
@@ -367,20 +368,37 @@
   });
   document.addEventListener('keyup', function (e) {
     var k = e.key === 'a' ? 'ArrowLeft' : e.key === 'd' ? 'ArrowRight' : e.key;
-    if (keys[k]) { keys[k] = false; var p = W.actors.nagi; if (!keys.ArrowLeft && !keys.ArrowRight && p.path.length === 1 && p._keyWalk) { p.path = []; p._keyWalk = false; } }
+    if (keys[k]) { keys[k] = false; var p = W.actors.nagi; if (!keys.ArrowLeft && !keys.ArrowRight && p._keyWalk) W.halt(p); }
+  });
+  // the arrow buttons on the screen do the same as the arrow keys. Held left/right keeps walking.
+  function releaseKeys() { var on = keys.ArrowLeft || keys.ArrowRight; keys.ArrowLeft = keys.ArrowRight = false; if (on && W.actors.nagi && W.actors.nagi._keyWalk) W.halt(W.actors.nagi); }
+  window.addEventListener('blur', releaseKeys);
+  Array.prototype.forEach.call(document.querySelectorAll('#pad button'), function (b) {
+    var d = b.getAttribute('data-dir'), side = d === 'left' ? 'ArrowLeft' : d === 'right' ? 'ArrowRight' : null;
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    b.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); SND.init(); SND.ambient(!W.state.clear); if (G.busy || !G.exploring) return;
+      if (!side) { vertical(d === 'up' ? 1 : -1); return; }
+      try { b.setPointerCapture(e.pointerId); } catch (x) { } keys.ArrowLeft = keys.ArrowRight = false; keys[side] = true;
+    });
+    if (side) ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { b.addEventListener(n, releaseKeys); });
   });
   function keyMove() {
     if (G.busy || !G.exploring) return;
     var dir = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); if (!dir) return;
     var p = W.actors.nagi, ar = W.AREAS[p.area]; if (!ar) return;
-    if (p.path.length && !p._keyWalk) { if (p.path.length > 1 || !p.path[0].area) return; }
+    if (W.onStairs(p)) return;   // left and right have no meaning on the stairs; she walks them to the end
     var tx = Math.max(ar.x0, Math.min(ar.x1, p.x + dir * 14));
-    if (Math.abs(tx - p.x) < 0.5) { p.path = []; return; }
+    if (Math.abs(tx - p.x) < 0.5) { W.halt(p); return; }
     p.path = [{ x: tx, y: ar.y, area: ar.id }]; p.run = false; p._keyWalk = true; p.onArrive = null;
   }
   // up/down: go through the nearest door or stairs
-  function vertical(dir) {
+  function vertTarget(dir) {
     var p = W.actors.nagi, best = null, bd = 18;
+    if (W.onStairs(p)) {   // on the stairs: up or down picks one of the two ends
+      var s = p.path[0].seg, a = s[0], b = s[s.length - 1], e = (dir > 0) === (b.y < a.y) ? b : a;
+      return [null, 0, e.area, e.x];
+    }
     W.PORTALS.forEach(function (pt) {
       if (!W.portalOpen(pt)) return;
       var ends = [[pt.a, pt.ax, pt.b, pt.bx], [pt.b, pt.bx, pt.a, pt.ax]];
@@ -393,6 +411,10 @@
         var d = Math.abs(e[1] - p.x); if (d < bd) { bd = d; best = e; }
       });
     });
+    return best;
+  }
+  function vertical(dir) {
+    var p = W.actors.nagi, best = vertTarget(dir);
     if (best) { G.goTo(best[2], best[3]); return; }
     // nothing within reach: stay put and say where up/down works
     var ar = W.AREAS[p.area];
@@ -699,7 +721,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function (b) {
     b.addEventListener('click', function () {
       SND.init(); if (G.busy || !G.exploring) return;
-      var t = b.getAttribute('data-nav'), p = W.actors.nagi; p.path = [];
+      var t = b.getAttribute('data-nav'); W.halt(W.actors.nagi);
       if (t === 'note') G.runAction(function () { return G.notebook(); });
       if (t === 'map') G.runAction(function () { return G.mapModal(); });
       if (t === 'hint') G.runAction(G.useHint, 'hint');
@@ -749,7 +771,7 @@
     if (rp && rp.trig) fire(); else { endReplay(); mark(); }
     return pr;
   };
-  G.endExplore = function (v) { G.exploring = false; G.pic(null); W.actors.nagi.path = []; setMode(); var r = exploreResolve; exploreResolve = null; if (r) r(v); };
+  G.endExplore = function (v) { G.exploring = false; G.pic(null); W.halt(W.actors.nagi); setMode(); var r = exploreResolve; exploreResolve = null; if (r) r(v); };
 
   // ------------------------------------------------------------------ deduction
   function GameOver() { this.over = true; }

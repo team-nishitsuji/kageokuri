@@ -67,7 +67,7 @@ G.episode('ep1', { no: '第1話', name: '影絵の時刻' }, function () {
 
   // ------------------------------------------------------------------ helpers
   function clampX(area, x) { var ar = W.AREAS[area]; return Math.max(ar.x0, Math.min(ar.x1, x)); }
-  function stop() { A.nagi.path = []; A.nagi.onArrive = null; }
+  function stop() { W.halt(A.nagi); }
   // pause the walk for a short scene, then carry on to where the player was heading
   function interlude(fn) {
     var p = A.nagi, path = p.path, cb = p.onArrive; p.path = []; p.onArrive = null;
@@ -753,7 +753,7 @@ G.episode('ep1', { no: '第1話', name: '影絵の時刻' }, function () {
         W.walk('asahina', 'souko', 470);
         F('intro', true);
         G.objective('3階の音楽室で、譜面台を2つ借りる');
-        G.tip('<b>行きたい所をタップ</b>すると、別の階でも自動で歩きます。押したまま指を動かせば歩き続けます。<br><b>人や物をタップ</b>で話す・調べる。<b>階段の前の ▲▼</b>で階を移る。キーボードなら ← → ↑ ↓ とスペース。', 9000);
+        G.tip('<b>行きたい所をタップ</b>すると、別の階でも自動で歩きます。押したまま指を動かせば歩き続けます。<br><b>人や物をタップ</b>で話す・調べる。<b>下の矢印</b>でも歩けます。階段やドアの前で ▲▼。キーボードなら ← → ↑ ↓ とスペース。', 9000);
       } else G.objective(F('stands') ? '譜面台を、1階の倉庫にいる佐藤先輩に届ける' : '3階の音楽室で、譜面台を2つ借りる');
       await G.explore();
       G.hideTip();

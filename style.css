@@ -85,6 +85,11 @@ button { font-family: inherit; }
 #act small, #act2 small { display: block; font-size: 11px; color: var(--dim); letter-spacing: .1em; }
 #act:disabled { color: var(--mute); border-color: var(--line); cursor: default; }
 #act:not(:disabled):active, #act2:active { background: #25252b; }
+#pad { display: flex; gap: 6px; touch-action: none; }
+#pad button { flex: 1; min-height: 46px; background: #111114; color: var(--ink); border: 1px solid var(--mute); font-size: 16px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#pad button:active { background: #25252b; border-color: var(--hi); }
+#pad #pad-up:not(.on), #pad #pad-down:not(.on) { color: var(--mute); border-color: var(--line); }
+@media (max-height: 700px) { #actbar { gap: 5px; } #act, #act2 { min-height: 46px; padding: 4px 12px; font-size: 15px; } #pad button { min-height: 38px; } #nav button { padding: 8px 4px; } }
 #nav { display: flex; gap: 6px; }
 #nav button { flex: 1; background: #111114; color: var(--ink); border: 1px solid var(--line); padding: 11px 4px; font-size: 14px; cursor: pointer; position: relative; }
 #nav button b { font-weight: normal; color: var(--dim); }
