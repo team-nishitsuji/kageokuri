@@ -412,7 +412,8 @@
         var goesUp = to.y < from.y - 0.5 || (pt.kind === 'exit' && (to.id === 'c0' || to.id === 'k0'));
         if (pt.kind === 'inner') return;
         if ((dir > 0) !== goesUp) return;
-        var d = Math.abs(e[1] - p.x); if (d < bd) { bd = d; best = e; }
+        var d = Math.abs(e[1] - p.x); if (pt.kind === 'stairs' && d > 17 && d < 50) d = 17 + d / 100;   // stairs answer from further off, but a door right here comes first
+        if (d < bd) { bd = d; best = e; }
       });
     });
     return best;
