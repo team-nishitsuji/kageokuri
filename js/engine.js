@@ -389,12 +389,16 @@
     var p = W.actors.nagi, ar = W.AREAS[p.area]; if (!ar) return;
     if (W.onStairs(p)) return;   // left and right have no meaning on the stairs; she walks them to the end
     var tx = Math.max(ar.x0, Math.min(ar.x1, p.x + dir * 14));
-    if (Math.abs(tx - p.x) < 0.5) { W.halt(p); return; }
+    if (Math.abs(tx - p.x) < 0.5) {
+      W.halt(p);
+      if (ar.kind === 'room' && G._wall !== ar.id) { G._wall = ar.id; G.toast('▼ で廊下へ出られます'); }   // a wall: say the way out, once a room
+      return;
+    }
     p.path = [{ x: tx, y: ar.y, area: ar.id }]; p.run = false; p._keyWalk = true; p.onArrive = null;
   }
   // up/down: go through the nearest door or stairs
   function vertTarget(dir) {
-    var p = W.actors.nagi, best = null, bd = 18;
+    var p = W.actors.nagi, best = null, ar0 = W.AREAS[p.area], bd = ar0 && ar0.kind === 'room' ? 1e9 : 18;   // inside a room, the door works from anywhere
     if (W.onStairs(p)) {   // on the stairs: up or down picks one of the two ends
       var s = p.path[0].seg, a = s[0], b = s[s.length - 1], e = (dir > 0) === (b.y < a.y) ? b : a;
       return [null, 0, e.area, e.x];
@@ -419,7 +423,7 @@
     // nothing within reach: stay put and say where up/down works
     var ar = W.AREAS[p.area];
     if (ar && ar.kind === 'corr') G.toast('階段かドアの前で ↑↓');
-    else if (ar && ar.kind === 'room' && dir < 0) G.toast('ドアの前で ↓ で廊下へ');
+    else if (ar && ar.kind === 'room' && dir < 0) G.toast('ここからは出られません');
   }
 
   // ------------------------------------------------------------------ dialogue
