@@ -139,6 +139,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
         if (F('d_out')) { await say('kanae', '似顔絵、あとで描いてあげる。マフラーは、ちゃんと白のまま残すから。'); return; }
         await say('kanae', '日野さん！ 見て、美術部の似顔絵の店。朝からけっこうお客さんが来てるの。');
         await say('kanae', '私はさっき交代したばかり。山口先生がいたら、「線が多い」って怒られそうな絵ばっかり描いてる。');
+        if (G.way('kg1') === 1) await say('kanae', 'あのとき見せた絵ね、仕上げたの。……線は、減らさなかった。先生の背中だけは。');
         await m('渡辺さんが笑うのを、二週間ぶりに見た。');
         await deliver('d_out');
       };
@@ -660,6 +661,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     W.place('nagi', 'roof', 470, -1); W.place('morita', 'roof', 436, 1); W.place('ishii', 'roof', 500, -1); W.place('kanae', 'roof', 412, 1); W.place('kurobe', 'roof', 396, 1); W.place('asahina', 'roof', 380, 1);
     W.follow(null); W.lookAt(448, 60); W.snapCam(); G.setTime('14:40'); SND.tension(true);
     await m('屋上の床に、みんなの影が長くのびている。14時40分。日が、かたむき始めていた。');
+    if (G.way('kg1') === 2) await m('ポケットの中で、「19:50」の紙にさわる。ハルは今、暗室で、最後の1枚を待っている。');
     await say('morita', '日野さん。……話って、なに？ 号外のしめ切りがあるんだけど。');
     await say('nagi', '号外は、もう出さなくていいよ。森田くん。');
     await say('nagi', '高木先輩が落ちたとき、ここにいたのは、あなただ。');
@@ -718,6 +720,7 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     await say('morita', 'カメラを取り合って、先輩が手すりに寄りかかって。……折れる音がして。下を見られなかった。見ないで、また、扉を閉めた。');
     await say('nagi', '10時40分に、ひとこと叫べばよかった。下には、千人もいたのに。');
     await say('haru', '……私も、気づけなかった。あの夜、手を振ってたのは、「助けて」だったのに。');
+    if (G.way('kg2') === 2) await say('morita', '……さっき、日野さんが聞いてくれたとき。あれが、最後だったんだな。言うなら、あそこだった。');
     await say('morita', '……ごめん。……ごめんなさい。');
     await say('ishii', '行こうか、森田くん。……高木さんは生きてる。君には、まだ謝る相手がいる。それは、幸せなことだよ。');
     await m('石井さんの声が、なぜか、とても遠くを見ているように聞こえた。');
@@ -923,6 +926,43 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
       if (!F('c5intro')) { F('c5intro', true); G.setTime('14:15'); W.place('nagi', 'c0', 250, 1); W.snapCam(); await m('振り出しに戻った。10時40分、屋上にいたのは大久保さんじゃない。'); await m('ハルは暗室で、高木先輩のフィルムを現像している。……待っているあいだに、できることをしよう。'); }
       goal5();
       await G.explore();
+      return 'c5x';
+    },
+    // a fork: the one she tells first
+    c5x: async function () {
+      setup('c5'); G.objective(''); SND.tension(false); G.setTime('14:28'); W.place('nagi', 'c0', 140, 1); W.snapCam();
+      await m('屋上にいたのは、森田くん。……みんなを呼ぶ前に、できることが、ひとつだけある。');
+      if (await G.fork('kg2', 'だれに、先に話そう。', ['石井さんに、先に話す', '森田くんに、先にひとりで会う']) === 0) {
+        W.place('nagi', 'shokuin', 212, -1); A.ishii.facing = 1; W.snapCam();
+      await m('石井さんは、職員室で腕時計を見ていた。15時まで、あと少し。');
+      await say('nagi', '……わかりました。屋上にいた人。');
+      await say('ishii', 'だれだ。');
+      await say('nagi', '森田くんです。新聞部の。……同じ学年で、ずっと、号外の字を見てきました。');
+      await say('ishii', 'そうか。……君の、友だちか。');
+      await m('うなずくのに、少し、時間がかかった。');
+      await say('ishii', '俺が話そう。君は、もう十分やってくれた。');
+      await say('nagi', '私が、言います。……どうしてって、ちゃんと聞きたいんです。');
+      await say('ishii', '…………。');
+      await say('ishii', 'わかった。俺は、うしろに立っている。あぶないと思ったときだけ、前に出る。');
+      await say('ishii', 'どうして、か。……俺の家にも、そう聞いてくれる人が、ひとりいたらよかったんだがな。');
+      await say('nagi', 'え？');
+      await say('ishii', 'いや。……行こう。日が、かたむく前に。');
+      } else {
+        W.place('nagi', 'out', 46, 1); A.morita.facing = -1; W.snapCam();
+      await m('森田くんは、中庭の机で、号外の続きを書いていた。……「7」のまん中に、また、短い横棒を引いている。');
+      await say('morita', '日野さん。……なに、取材？');
+      await say('nagi', '森田くん。私に、言いたいこと、ない？');
+      await m('えんぴつの音が、止まった。');
+      await say('morita', '……どうして。');
+      await say('nagi', '今なら、聞くから。');
+      await m('似顔絵の店で、だれかが笑っている。森田くんは、口を開けて……また、閉じた。');
+      await say('morita', 'ないよ。……なんにも。');
+      await say('nagi', '……そう。14時40分に、屋上へ来て。みんなも来る。');
+      await say('morita', 'わかった。……日野さん。');
+      await say('nagi', 'なに？');
+      await say('morita', '……ううん。先に行ってて。えんぴつ、けずってから行く。');
+      await m('耳にはさんだえんぴつは、まだ、とがったままだった。');
+      }
       return 'c6';
     },
     c6: async function () {
@@ -942,6 +982,6 @@ G.episode('ep2', { no: '第2話', name: '屋上の影' }, function () {
     if (c === 'c5') return !F('flip') ? (G.has('t_kanae') ? '森田くんの写真を、もう一度よく見よう。右下の「推理する」から。' : '森田くんの写真を撮ったのは、だれだろう。2年B組の渡辺さんに聞いてみよう。') : !G.has('c_nega') ? '写真を裏返しに焼いた機械は、暗室にある。' : '鍵の貸出簿と、森田くんの原稿。どちらも手で書いた字だ。';
     return null;
   };
-  G.CHNAME = { c1: '二週間おくれの文化祭', c2: '折れた手すり', c3: '雷が2回', c4: 'シートをかけた人', c5: '影は反対を向く', c6: '屋上の影' };
+  G.CHNAME = { c1: '二週間おくれの文化祭', c2: '折れた手すり', c3: '雷が2回', c4: 'シートをかけた人', c5: '影は反対を向く', c5x: '屋上へ行く前に', c6: '屋上の影' };
   return { CH: CH, first: 'c1', title: function () { day(); W.place('nagi', 'iinkai', 188, 1); } };
 });

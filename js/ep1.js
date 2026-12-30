@@ -635,6 +635,8 @@ G.episode('ep1', { no: '第1話', name: '影絵の時刻' }, function () {
     await say('mashiba', '日野、全員を集めてどうするつもりだ。警察ももうすぐ来る。');
     await say('nagi', '山口先生を殺した人が、この中にいます。');
     await m('みんなの影が、カーテンに揺れている。……始めよう。');
+    if (G.way('kg1') === 1) await m('渡辺さんは、約束どおり、まっすぐ前を向いて立っている。');
+    if (G.way('kg1') === 2) await m('ハルと、目が合った。……小さく、うなずいてくれた。');
     await say('nagi', 'ハルの写真の影は、先生じゃありません。影絵の人形「画家」を、タイマーでOHPに映したものです。');
     await say('nagi', '先生が襲われたのは18時45分ごろ。そのあと犯人は、1階の職員室からタイマーを持ち出して、ここに仕掛けた。');
     await say('asahina', '1階と3階を往復したってことか。……どうやって？');
@@ -804,6 +806,46 @@ G.episode('ep1', { no: '第1話', name: '影絵の時刻' }, function () {
       G.objective('犯人を示す証拠を集める：通った階段、足音、動機');
       if (readyF() && !F('c5full')) await m('……もう、材料はそろっている気がする。'); F('c5full', true);
       await G.explore();
+      return 'c5x';
+    },
+    // a fork: who Nagi goes to before everyone is called together
+    c5x: async function () {
+      SETUP.c5(); SND.tension(false); G.objective(''); G.setTime('19:49'); W.place('nagi', 'c1', 178, 1); W.snapCam();
+      await m('全員を、美術室に集める。……その前に、ひとりだけ、先に話しておきたい人がいる。');
+      if (await G.fork('kg1', '集める前に、だれの所へ行こう。', ['疑われている、渡辺さんの所へ', '写真を撮った、ハルの所へ']) === 0) {
+        W.place('nagi', 'r2b', 284, 1); A.kanae.facing = -1; W.snapCam();
+      await m('2年B組。渡辺さんは、布をかけた絵の前に立っていた。');
+      await say('nagi', '美術室に、来てほしいの。……みんなも、呼ぶ。');
+      await say('kanae', '……みんな、私が犯人だと思ってるよね。');
+      await say('nagi', '私は、思ってない。');
+      await say('kanae', 'さっき、嘘ついたのに？');
+      await say('nagi', '嘘だって、自分から言ってくれた。');
+      await say('kanae', '…………。');
+      SND.play('page');
+      await m('渡辺さんが、布のはしを、少しだけ持ち上げた。');
+      await m('夕方の美術室の絵だった。湯気の立つカップ麺と、窓のほうを向いた、ベレー帽の背中。');
+      await say('kanae', '「線が多い。見えたものを、全部描くな」って言われた。……くやしくて、もう描かないって、言い返したの。');
+      await say('kanae', '先生に言ったの、それが最後。');
+      await m('なぐさめる言葉は、見つからなかった。だから、見たままを言った。');
+      await say('nagi', '先生だって、すぐわかった。……私は、好きだよ。この背中。');
+      await m('渡辺さんは、布を、ていねいにもどした。それから、そでで顔をふいた。');
+      await say('kanae', 'これ、まだ途中だから。……行こう。私、ちゃんと、前を向いて立ってる。');
+      } else {
+        W.place('nagi', 'anshitsu', 148, 1); A.haru.facing = -1; W.snapCam();
+      await m('暗室の赤い明かりの中で、ハルは、19時12分の写真をじっと見ていた。');
+      await say('haru', '先輩。……もし、まちがってたら、どうなるんですか。');
+      await say('nagi', 'その人を、傷つける。');
+      await say('haru', 'じゃあ、合ってたら？');
+      await m('合っていても、だれかが傷つく。……そう言いかけて、やめた。');
+      await say('haru', '私、これが撮れたとき、すごくうれしかったんです。先生が、もう倒れてたのに。');
+      await say('nagi', 'ハルの写真が2枚あったから、影がおかしいって、気づけたんだよ。');
+      await say('haru', '……ほんとですか。');
+      await say('nagi', 'うん。1枚だけだったら、私も信じてた。');
+      SND.play('page');
+      await m('ハルは、メモ用紙に何か書いて、小さくたたんで、私の手にのせた。');
+      await m('「ナギ先輩　だいじょうぶ　19:50」。……見た時刻を書くのは、実行委員の決まりだ。ハルにも、うつったらしい。');
+      await say('haru', 'こわくなったら、私を見てください。うなずきますから。');
+      }
       return 'c6';
     },
     c6: async function () {
@@ -819,7 +861,7 @@ G.episode('ep1', { no: '第1話', name: '影絵の時刻' }, function () {
   G.EP = { deduce: async function () { if (chap() === 'c4') await deduceB(); else if (chap() === 'c5') await finale(); } };
   // the "deduce" button and gather for c3 are handled via talk; c4/c5 via the nav button
 
-  G.CHNAME = { c1: '文化祭前夜', c2: '最終下校', c3: '事故か、事件か', c4: '影絵の時刻', c5: '影の主', c6: '対決' };
+  G.CHNAME = { c1: '文化祭前夜', c2: '最終下校', c3: '事故か、事件か', c4: '影絵の時刻', c5: '影の主', c5x: '集まる前に', c6: '対決' };
   return {
     CH: CH, first: 'c1',
     title: function () {

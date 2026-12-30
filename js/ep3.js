@@ -103,6 +103,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
         await say('tatsuo', 'モリタ建工の森田だ。……ケイの、父親だよ。あいつが、とんでもないことをした。すまなかった。');
         await say('nagi', '……森田くんは、今。');
         await say('tatsuo', '家にいる。毎日、病院に通って、廊下で頭を下げてるよ。……俺が、にせの領収書なんか書かなけりゃな。');
+        if (G.way('kg2') === 2) await say('tatsuo', '「先に聞いてくれた人がいたのに、言えなかった」って、そればっかり言ってる。……あんたのことか。ありがとうな。');
         await say('tatsuo', 'この校舎は、月曜から俺がこわす。だれにもゆずらねえ。俺が、やらなきゃならねえんだ。');
         await m('「やらなきゃならない」。……どうして、そんな言い方をするんだろう。');
       });
@@ -220,6 +221,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
   }
   async function ishiiStory() {
     await say('ishii', '来てくれて、ありがとう。……休みの日に、こんな所へ呼び出してすまない。');
+    if (G.way('kg2') === 1) await say('ishii', 'あの日、君は「どうしてって、ちゃんと聞きたい」と言ったろう。……俺にも、そう聞きたい相手がいるんだ。');
     await say('ishii', '二十年前の今日。1976年の11月23日だ。俺の姉、水野アキは、この部屋へ合唱の練習に来て、そのまま帰らなかった。');
     await say('nagi', '水野……？');
     await say('ishii', '両親が別れて、俺だけ父の名字になったんだ。姉さんは17歳。俺は、まだ6つだった。');
@@ -400,6 +402,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     await G.caption('旧音楽室', '20:10', 1500);
     await m('三浦先生は、ろうそくを1本ともして、オルガンの前に立っていた。手に、カセットテープを持って。');
     await say('miyamori', '……下の音、聞こえていたわ。見つけて、くれたのね。');
+    if (G.way('kg3') === 2) await say('miyamori', '……さっき、高いほうを歌ってくれたの、あなただったのね。一瞬、アキかと、思った。');
     await say('nagi', '先生。二十年前の今夜のことを、話してもいいですか。まちがっていたら、教えてください。');
     await G.phase(async function () {
       await G.puzzle('blank', {
@@ -459,6 +462,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     await say('kurobe', '……「旧校舎には入るな」か。わしは15年、守っとった。守っちゃいかんものを。');
     await say('ishii', '時効は、とっくに過ぎている。二十年前のことでは、もう、だれも罪には問えない。');
     await say('ishii', 'でも、調書は書く。姉さんがここにいたと。家出なんか、していなかったと。……名前を、書いて残す。');
+    if (G.way('kg3') === 1) { await m('石井さんは、白いハンカチを、三浦先生にさし出した。'); await say('ishii', '手当てを、ありがとう。……冷たい手だったけど、ほっとしたんだ。'); }
     await say('ishii', 'それから、三浦先生。あの夜の17歳を、俺は責めない。……姉さんも、きっと責めない。となりで、歌っていた人だから。');
     await m('三浦先生が、声を上げて泣いた。17歳の女の子みたいに。');
     await m('遠くで、サイレンが聞こえた。ろうそくの火が、4つの影を、壁に大きくゆらしていた。');
@@ -488,6 +492,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     await say('takagi', '譜面は、山口先生のテープから起こしたの。私、病院ですることがなくて。');
     await say('kanae', 'ソプラノは、私とハルちゃん。……三浦先生、アルト、お願いできますか。');
     await say('miyamori', '……ええ。……ええ、歌うわ。');
+    if (G.way('kg3') === 2) await say('miyamori', '日野さんも、ソプラノにいらっしゃい。……あなたとは、もう、いちど合わせたもの。');
     SND.play('choir'); await G.wait(3000);
     await m('二十年前に、途中で終わった歌。今日は、最後まで続いた。');
     SND.play('choir'); await G.wait(3000);
@@ -593,7 +598,41 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     c2: async function () { setup('c2'); if (!F('c2intro')) { F('c2intro', true); G.setTime('18:25'); W.place('nagi', 'k0', 972, 1); W.snapCam(); await m('歌を止めた人がいる。石井さんは、その人を追いかけて、階段から落ちた。……落とされた？'); } goal2(); await G.explore(); return 'c3'; },
     c3: async function () { setup('c3'); if (!F('c3intro')) { F('c3intro', true); G.setTime('18:50'); W.place('nagi', 'k0', 920, -1); W.snapCam(); await m('この校舎をよく知っている人。……二十年前に、ここにいた人だ。'); await m('合唱部には、アキさんのほかに、だれがいたんだろう。'); } goal3(); await G.explore(); return 'c4'; },
     c4: async function () { setup('c4'); if (!F('c4intro')) { F('c4intro', true); G.setTime('19:20'); W.place('nagi', 'k0', 924, 1); W.snapCam(); await m('石井さんが目を覚ました。……三浦先生の姿が、見えない。'); } goal4(); await G.explore(); return 'c5'; },
-    c5: async function () { setup('c5'); if (!F('c5intro')) { F('c5intro', true); G.setTime('19:45'); W.place('nagi', 'k0', 930, 1); W.snapCam(); await m('アキさんは、汽車に乗っていない。……それなら、どこに。'); await say('haru', '……先輩。もし、アキさんがまだ、この中にいたら。'); await G.mood('ハルの懐中電灯が、小さくふるえている。', [['手をつなぐ', ['m', 'ハルの手は、冷たかった。たぶん、私の手も。'], ['haru', '……手をつなぐと、明かり、ふるえないですね。']], ['「こわかったら、外で待ってて」', ['haru', 'いやです。……二十年も待った人が、いるのに。'], ['m', 'ハルは、懐中電灯を持ちなおした。']], ['あの歌を、小さく口ずさむ', ['m', '覚えたばかりの節を、息だけで歌った。'], ['haru', '……聞こえてるかな。'], ['m', '廊下の板が、ひとつだけ鳴った。']]]); await m('廊下のむこうに、だれかが立っている。白い花を、1本持って。'); } goal5(); await G.explore(); return 'c6'; },
+    c5: async function () { setup('c5'); if (!F('c5intro')) { F('c5intro', true); G.setTime('19:45'); W.place('nagi', 'k0', 930, 1); W.snapCam(); await m('アキさんは、汽車に乗っていない。……それなら、どこに。'); await say('haru', '……先輩。もし、アキさんがまだ、この中にいたら。'); await G.mood('ハルの懐中電灯が、小さくふるえている。', [['手をつなぐ', ['m', 'ハルの手は、冷たかった。たぶん、私の手も。'], ['haru', '……手をつなぐと、明かり、ふるえないですね。']], ['「こわかったら、外で待ってて」', ['haru', 'いやです。……二十年も待った人が、いるのに。'], ['m', 'ハルは、懐中電灯を持ちなおした。']], ['あの歌を、小さく口ずさむ', ['m', '覚えたばかりの節を、息だけで歌った。'], ['haru', '……聞こえてるかな。'], ['m', '廊下の板が、ひとつだけ鳴った。']]]); await m('廊下のむこうに、だれかが立っている。白い花を、1本持って。'); } goal5(); await G.explore(); return 'c5x'; },
+    // a fork: what she does before climbing the stairs
+    c5x: async function () {
+      setup('c5'); W.hide('okubo'); ST.floorOpen = ST.flower = true; G.objective(''); G.setTime('20:02'); W.place('ishii', 'k0', 906, -1); W.place('tatsuo', 'k0', 884, 1); W.place('haru', 'k0', 938, -1); W.place('nagi', 'k0', 922, -1); W.snapCam();
+      await m('まだ、2階にひとり、残っている人がいる。……テープを持っていった人。石井さんを、手当てした人。');
+      if (await G.fork('kg3', '上へ行く前に。', ['石井さんに、手当てをした人のことを話す', 'ひとりで、先に階段を上がる']) === 0) {
+      await say('nagi', '石井さん。……気を失う前の、冷たい手のこと、覚えてますか。');
+      await say('ishii', 'ああ。');
+      await say('nagi', 'その人が、上で待っていると思います。逃げられたのに、もどってきて、石井さんを横向きに寝かせた人です。');
+      await say('ishii', '…………。テープを、持っていった人か。');
+      await say('nagi', 'はい。同じ人です。……どっちも、本当なんだと思います。');
+      await m('石井さんは、ポケットから、白いハンカチを出した。頭の下に、たたんであったものだ。');
+      await say('ishii', '……怒鳴るつもりだったんだ。二十年、そのつもりでいた。');
+      await say('ishii', '先に、礼を言わなきゃならないのか。……順番が、ややこしいな。');
+      await m('石井さんは、少しだけ笑って、それから、井戸のほうをふり返った。');
+      await say('ishii', '姉さん。すぐ、もどる。');
+      await say('ishii', '君が、先に話してくれ。俺は、最後まで聞いている。');
+      } else {
+        W.place('nagi', 'k1', 1010, -1); W.snapCam();
+      await m('裏階段を、ひとりで上がった。上から3段目は、またいで。');
+      await m('廊下の先から、小さな鼻歌が聞こえる。……あの歌の、低いほうの声だ。');
+      await m('低いほうの節だけだと、どこか、すきまのあいた歌だった。');
+      SND.play('choir');
+      await m('私は、覚えたばかりの高いほうの節を、そっと重ねてみた。');
+      await m('低い声が、ふるえた。……でも、止まらなかった。');
+      await G.wait(1200);
+      await m('ひと節だけ、ふたりで歌った。二十年、となりのいなかった声と。');
+      await m('歌が終わると、廊下は、もとのとおりに静かになった。だれも、出てこない。');
+      W.place('haru', 'k1', 1030, -1);
+      await m('うしろで、床が鳴った。ハルと石井さんたちが、上がってくる。');
+      await say('haru', '今の、先輩ですか？');
+      await say('nagi', 'うん。……ひとりじゃ、歌いにくそうだったから。');
+      }
+      return 'c6';
+    },
     c6: async function () { G.objective(''); await finale(); await epilogue(); return null; }
   };
   G.EP = { deduce: async function () { await ({ c2: deduce2, c3: deduce3, c4: deduce4, c5: deduce5 })[chap()](); } };
@@ -609,6 +648,6 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     if (c === 'c5') return '2階の旧音楽室で、色のちがう床板を見よう。それから、鍵のかかった旧物置のすきまも。';
     return null;
   };
-  G.CHNAME = { c1: '取り壊しの二日前', c2: '床が鳴る', c3: '二十年前の4人', c4: '駅の影', c5: '床の下', c6: '合唱' };
+  G.CHNAME = { c1: '取り壊しの二日前', c2: '床が鳴る', c3: '二十年前の4人', c4: '駅の影', c5: '床の下', c5x: '階段の下', c6: '合唱' };
   return { CH: CH, first: 'c1', title: function () { dress(); W.place('nagi', 'yard', 640, 1); } };
 });
