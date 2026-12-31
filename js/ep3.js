@@ -47,6 +47,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     c_scarf: { name: '私のマフラー', cat: '物', desc: 'すみの折り返しに、白い糸で【A.M.】。三浦先生が、去年の冬にくれた物。「はしは右の肩に。友だちの巻き方なの」と言って、巻いてくれた。' },
     c_patch: { name: '新しい床板', cat: '物', desc: '旧音楽室の床。窓ぎわの一か所だけ、【板が新しい】。昔、穴があいて直したあとのようだ。' },
     c_ledger: { name: '旧校舎の補修費', cat: '物', desc: '大久保さんの帳簿の写し。1976年【11月24日】に「旧校舎　床の補修」。そのあと二十年、毎月25日に「補修費　3万円」。本当の工事は、最初の1回だけ。' },
+    c_kashi: { name: '鍵の貸出帳', cat: '物', desc: '旧用務員室の、鍵かけの下の帳面。最後の一行は、1976年【11月23日　夜　旧物置　大久保】。返却のところは、【空いたまま】。' },
     c_mono: { name: '旧物置の床', cat: '物', desc: '戸のすきまから見えた。ほかの部屋は木の床なのに、ここだけ【コンクリート】。戸には、大きな南京錠。' }
   };
 
@@ -61,8 +62,8 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
   function placeResume() { var r = G._resume; G._resume = null; if (r && W.AREAS[r.area]) { W.place('nagi', r.area, clampX(r.area, r.x)); W.snapCam(); } }
 
   // ------------------------------------------------------------------ gates, light and sound
-  W.hooks.portal = function (p) { return p.id !== 'exitE'; };
-  W.hooks.blocked = function (area) { return area && area[0] === 'c' ? '本校舎は、休みの日で閉まっている' : 'そこへは行けない'; };
+  W.hooks.portal = function (p) { return p.id !== 'exitE' && !(chap() === 'c5r' && (p.kind === 'stairs')); };
+  W.hooks.blocked = function (area) { return area && area[0] === 'c' ? '本校舎は、休みの日で閉まっている' : chap() === 'c5r' ? '2階へは、裏階段から上がろう' : 'そこへは行けない'; };
   W.hooks.step = function (a) {
     if (!a.area || a.area[0] !== 'k') return false;
     var b = Math.floor((a.x - W.BOARDS.x) / W.BOARDS.w), nt = a.area === 'k1' && W.BOARDS.notes[b];
@@ -211,6 +212,16 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
       ['okubo', 'ishii', 'haru', 'tatsuo', 'kurobe'].forEach(function (k) { A[k].fresh = !F('met5' + k); });
     }
   };
+  SETUP.c5r = function () {
+    dress(); ST.floorOpen = ST.flower = true; ROOM.kmono.locked = false; W.place('ishii', 'kmono', 896, -1); W.place('tatsuo', 'k0', 868, 1); W.place('okubo', 'k0', 840, 1); W.place('haru', 'k0', 944, -1); W.place('kurobe', 'kyomu', 980, -1);
+    A.ishii.talk = menu('ishii', async function () { await say('ishii', '……もう少しだけ、姉さんのそばに、いさせてくれ。すぐに行く。'); });
+    A.haru.talk = menu('haru', async function () { await say('haru', '先輩。……アキさん、二十年も、ここでひとりだったんですね。'); await m('ハルは、懐中電灯を、井戸のほうへ向けたままにしていた。少しでも、明るいように。'); });
+    A.tatsuo.talk = menu('tatsuo', async function () { await say('tatsuo', 'あの夜、俺たちは、下へは行かせてもらえなかった。見に行ったのは、大久保さんひとりだ。'); });
+    A.okubo.talk = menu('okubo', async function () { await say('okubo', '……息は、なかったんだ。あのときは、たしかに。'); await say('okubo', 'それで、戸を……。いや。何でもない。'); await m('大久保さんは、それきり、口を閉じた。'); });
+    A.kurobe.talk = menu('kurobe', async function () { await say('kurobe', '警察には、電話してきたよ。……なあ。わしは15年、ここの鍵を預かってきたが、旧物置の鍵だけは、一度も見たことがないんだ。'); await say('kurobe', '前の用務員から受けついだのは、その鍵かけと、下の帳面だけでな。'); });
+    ['haru', 'tatsuo', 'okubo', 'kurobe'].forEach(function (k) { A[k].fresh = !F('met5r' + k); });
+  };
+  function goal5r() { G.objective('裏階段から、2階へ上がる'); }
   function wrapTalks() { Object.keys(A).forEach(function (k) { var t = A[k].talk; if (!t) return; A[k].talk = async function () { F('met' + chap().slice(1) + k, true); await t(); if (G.exploring) goal(); }; }); }
   function newTalks(c) { Object.keys(G.CHARS).forEach(function (k) { delete G.st.flags['met_inv' + k]; }); F('talks' + c, true); }
 
@@ -269,7 +280,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
   function goal3() { G.objective(!G.has('c_diary') ? '2階の旧図書室で、二十年前の合唱部のことを調べる' : !G.has('c_choir') ? '日誌を見つけた。ハルにも聞いてみる' : !G.has('c_memo') ? '1階の旧用務員室で、石井さんのようすを見る' : '二十年前の4人と、いまの人をつなげる（推理する）'); }
   function goal4() { G.objective(!G.has('c_station') ? '旧用務員室で、目を覚ました石井さんと話す' : '絵とスケッチを見くらべる（推理する）'); }
   function goal5() { var L = []; if (!G.has('c_ledger')) L.push('石井さんの持っている帳簿'); if (!G.has('c_patch')) L.push('2階の旧音楽室の床'); if (!G.has('c_mono')) L.push('1階の旧物置'); if (!F('okuboFlower')) L.push('大久保さんの話'); G.objective(L.length ? 'アキさんは、この校舎から出ていない。調べる：' + L.join('、') : 'アキさんのいる所を、断面図で考える（推理する）'); }
-  function goal() { ({ c1: goal1, c2: goal2, c3: goal3, c4: goal4, c5: goal5 })[chap()](); }
+  function goal() { ({ c1: goal1, c2: goal2, c3: goal3, c4: goal4, c5: goal5, c5r: goal5r })[chap()](); }
 
   // ------------------------------------------------------------------ deductions
   async function deduce2() {
@@ -395,10 +406,14 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
   }
 
   // ------------------------------------------------------------------ chapter 6
-  async function finale() {
+  // everyone in the music room upstairs
+  function stage6() {
     dress(); ST.floorOpen = ST.flower = true; ROOM.kmono.locked = false; ROOM.konga.lit = true;
     W.place('miyamori', 'konga', 877, 1); W.place('nagi', 'konga', 894, -1); W.place('ishii', 'konga', 909, -1); W.place('haru', 'k1', 930, -1); W.place('tatsuo', 'k1', 946, -1); W.place('okubo', 'k1', 962, -1); W.place('kurobe', 'k1', 978, -1);
     W.follow('nagi'); W.snapCam(); G.setTime('20:10');
+  }
+  async function finale() {
+    stage6();
     await G.caption('旧音楽室', '20:10', 1500);
     await m('三浦先生は、ろうそくを1本ともして、オルガンの前に立っていた。手に、カセットテープを持って。');
     await say('miyamori', '……下の音、聞こえていたわ。見つけて、くれたのね。');
@@ -435,9 +450,18 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     else { await m('先生の手は、赤くあれて、ふるえている。毎日、だれかの手当てをしてきた手だ。'); await say('miyamori', '……保健の先生になれば、いつか、許される気がしたの。もう、だれも死なせないって。あなたが寒そうにしていたから、それを巻いた。……勝手よね。'); }
     await say('miyamori', '今夜も、私。自分の17の声を聞いていたら、いてもたってもいられなくて、テープを抜いた。石井さんが落ちる音がして……戻ったの。今度は、置いていけなかった。');
     await say('ishii', '……頭の下の手は、あなただったんですね。');
+  }
+  // a fork: the rest of the tape
+  async function beforeTape() {
     await say('ishii', '三浦先生。そのテープを、最後まで聞いたことはありますか。');
     await say('miyamori', 'いいえ。歌の途中で、止めたから。……その先は、床の抜ける音しか、入っていないでしょう？');
     await say('ishii', '山口先生の手紙の、最後の行です。「最後まで聞いてほしい。姉さんは、歌っていた」。');
+    await say('miyamori', '……やめて。その先は、聞きたくない。お願い。もう、いいでしょう。');
+    await m('石井さんの指が、再生ボタンの上で止まった。……みんなが、私を見た。');
+    return await G.fork('kgA', 'デッキの前で。', ['「聞きましょう。最後まで」', '「もう、いいです。……止めましょう」']);
+  }
+  async function playTape() {
+    await say('nagi', '聞きましょう。アキさんが歌っていたのなら。……最後まで、聞く人がいないと。');
     await m('石井さんが、テープをデッキに入れて、早送りをした。だれも、動かなかった。');
     SND.play('clunk'); await G.wait(700);
     await n('床の抜ける音。悲鳴。走っていく足音。……それから、長い、長いしずけさ。', { label: 'テープ' });
@@ -449,6 +473,9 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     await say('tatsuo', 'ばかな。大久保さん、あんた、息がないって……。');
     SND.play('aki'); await G.wait(3000);
     await n('歌のむこうで、だれかの靴の音が近づいて、止まる。……しばらくして、戸の閉まる音。', { label: 'テープ', sfx: 'door' });
+  }
+  async function truth() {
+    if (G.has('c_kashi')) await m('用務員室の帳面の、最後の一行。「11月23日　夜　旧物置　大久保」。……返却は、空いたままだった。');
     await m('みんなが、ゆっくりと、大久保さんを見た。');
     await say('okubo', '…………聞こえていたんだ。', { shake: true });
     await say('okubo', '一度は、本当に死んだと思った。校長に言われて、戸を閉めに戻ったら……歌っていた。目も開けずに、小さな声で。');
@@ -520,6 +547,57 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     var s = G.st;
     await n('推理のまちがい：' + s.mistakes + '回　／　ひらめき：' + (3 - s.hints) + '回使用', { label: '記録' });
     await G.caption('カゲオクリ\n―札幌第四高校事件ノート―\n\nおわり', '最後まで遊んでくれて、ありがとうございました', 4200);
+    await HIST.ended('good');
+  }
+
+  // ------------------------------------------------------------------ the two other endings. Nobody is hurt in either; something is not heard, or not said
+  function yardDay(who) {
+    W.light = null; W.useMap({ roof: 1, yard: 1, ww: 720 }); Object.keys(ST).forEach(function (k) { delete ST[k]; }); ST.sky = 'day'; ST.clear = true; ST.boxes = false; ST.sheet = 'off0';
+    W.ROOMS.forEach(function (r) { r.lit = false; }); Object.keys(A).forEach(function (k) { if (k !== 'nagi') W.hide(k); });
+    W.place('nagi', 'yard', 640, 1); who.forEach(function (p) { W.place(p[0], 'yard', p[1], p[1] > 640 ? -1 : 1); }); W.follow('nagi'); W.snapCam(); SND.ambient(false);
+  }
+  // ten is counted over the dark figures; then the sky, with the same figures in white
+  async function sendOff(who) {
+    var line = document.getElementById('line'), nx = document.getElementById('next'); W.film = function (R) { W.sendOff(R, 0, who); };
+    await n('まん中の白い点を、じっと見つめて。……10、数えるよ。', { instant: true }); var num = ['ひとつ', 'ふたつ', 'みっつ', 'よっつ', 'いつつ', 'むっつ', 'ななつ', 'やっつ', 'ここのつ', 'とお'];
+    for (var i = 0; i < 10; i++) { line.textContent = num.slice(Math.max(0, i - 2), i + 1).join('、') + '……'; nx.className = ''; if (!G.replaying()) SND.creak(330); await G.wait(800); }
+    var t0 = W.t; W.film = function (R) { W.sendOff(R, 1, who, Math.max(0, Math.min(0.8, (W.t - t0 - 1.5) * 0.25))); }; line.textContent = '空を、見上げた。'; await G.wait(3600);
+  }
+  // バッドエンド1　途中で終わる歌
+  async function bad1() {
+    await say('nagi', 'もう、いいです。……止めましょう。'); await say('nagi', '今夜はもう、じゅうぶん、つらい話を聞きました。'); await say('ishii', '……そうだな。');
+    await m('石井さんは、テープをデッキに入れずに、上着のポケットにしまった。'); await say('miyamori', '……ありがとう。日野さん。'); await m('やさしいことをしたと、思った。先生の肩から、力が抜けていくのが見えた。');
+    await m('うしろで、もうひとり、長い息をはいた人がいた。'); await m('ふり返ると、大久保さんが、新しい床板を、じっと見つめていた。……何か言いたそうな口は、閉じたままだった。');
+    await m('遠くで、サイレンが聞こえた。……それで、その夜の話は、終わりになった。'); G.pic('night'); await G.wait(1800); G.pic(null);
+    yardDay([['fumi', 655], ['ishii', 669], ['miyamori', 684], ['kurobe', 698], ['haru', 626], ['kanae', 613], ['asahina', 600], ['takagi', 588]]); G.setTime('11:30'); await G.caption('1996年12月1日（日）　裏庭', '11:30', 2200);
+    await m('一週間たった日曜日は、雲ひとつない晴れだった。石井さんのお母さん、水野フミさんが来た。旧校舎を見上げて、長いこと、何も言わなかった。');
+    await say('fumi', '……寒かったでしょうねえ。ずっと、ここにいたのねえ。'); await say('fumi', 'あの子……落ちたあと、ひとりで、待っていたのかしら。'); await say('ishii', '……わからないんだ。ごめん、母さん。'); await m('石井さんは、上着のポケットに手を入れて。……何も出さずに、その手を抜いた。');
+    await say('asahina', '……おい、そろそろいいか。練習、一週間しかしてないからな。'); await say('takagi', '譜面は、山口先生のテープから起こしたの。……でも、途中までしか、わからなくて。');
+    SND.play('choir'); await G.wait(3000); await m('二十年前に、途中で終わった歌。……今日も、同じところで止まった。'); await say('fumi', '続きは……ないの？'); await say('miyamori', '……ごめんなさい。お母さん。'); await say('fumi', 'いいのよ。……でも、あの子、最後まで歌わないと、気のすまない子だったのにねえ。');
+    await say('haru', 'ナギ先輩。……影送り、やりませんか。'); await sendOff(['haru', 'nagi', 'fumi', 'ishii', 'miyamori']); await m('白い影が、空にならんで浮かんだ。ハル。私。フミさん。石井さん。三浦先生。'); await m('……ひとり、足りない気がした。'); W.film = null;
+    G.setTime(''); Object.keys(A).forEach(function (k) { if (k !== 'nagi') W.hide(k); }); await G.caption('1997年3月', '', 2200); await m('春になって、石井さんから電話があった。あのテープを、やっぱり最後まで聞いてみようとしたのだという。');
+    await say('ishii', 'だめだったよ。二十年前のテープだ。のびてしまって、もう、雑音しか聞こえない。', { label: '石井さん（電話）' }); await say('ishii', '「最後まで聞いてほしい。姉さんは、歌っていた」。……山口先生は、何を、聞いたんだろうな。', { label: '石井さん（電話）' });
+    await m('聞けたのは、きっと、あの夜だけだった。'); await m('「止めましょう」と言ったのは、私だ。……あの歌を途中で止めたのは、これで、二度目になる。'); await G.wait(700);
+    return await G.badEnd('bad1', 'kgA', 'テープの続きを聞く前に、「もう、いいです。……止めましょう」と言った。');
+  }
+  // バッドエンド2　低い声のない歌
+  var LOOK = ['階段を上がる前に。', '旧用務員室の、鍵の貸出帳を見つける', '帳面には気づかずに、2階へ上がる'];
+  async function bad2() {
+    await m('……だれが、閉めたんだろう。'); await m('重い靴の音だった気がする。でも、二十年前の、古いテープの音だ。だれの足音かなんて、だれにも言えない。');
+    await say('miyamori', '……私だわ。'); await say('ishii', '三浦先生？'); await say('miyamori', '私が、閉めたんだわ。駅から歩いて帰って……ここの前を、通ったもの。覚えていないの。でも、きっと、そう。'); await say('miyamori', 'だって、にせもののアキは、私だったんだから。');
+    await say('tatsuo', '恵子。おまえ、そんなこと、ひとことも……。'); await say('miyamori', 'ごめんね、アキ。……聞こえなくて、ごめんね。'); await m('ちがう、と思った。……思っただけだ。ちがうと言える物を、私は、何も持っていなかった。');
+    await m('そのとき、大久保さんが、口を開けた。'); await say('okubo', '…………。'); await m('その口は、そのまま、閉じた。'); await m('石井さんは、三浦先生の言葉を、そのまま調書に書いた。ちがうと言う人は、ひとりもいなかった。');
+    await m('遠くで、サイレンが聞こえた。ろうそくの火が、影を、壁に大きくゆらしていた。……その中のひとつが、そっと、うしろへ下がった。'); G.pic('night'); await G.wait(1800); G.pic(null);
+    yardDay([['fumi', 655], ['ishii', 669], ['kurobe', 684], ['haru', 626], ['kanae', 613], ['asahina', 600], ['takagi', 588]]); G.setTime('11:30'); await G.caption('1996年12月1日（日）　裏庭', '11:30', 2200);
+    await m('一週間たった日曜日。石井さんのお母さん、水野フミさんが来た。旧校舎を見上げて、長いこと、何も言わなかった。'); await say('fumi', '……恵子ちゃんは、来ていないの？'); await say('ishii', '学校を、やめたそうだ。遠くの、親せきの家へ行くと言っていた。……合わせる顔がない、と。');
+    await say('fumi', 'そう。……会いたかったのに。'); await say('fumi', 'あの子が戸を閉めたなんて、わたしには、どうしても、思えないの。いつも、アキのとなりにいた子なのよ。'); await m('だれも、返事ができなかった。');
+    await say('takagi', '譜面は、最後まであるの。……でも、アルトが、いなくて。'); SND.play('aki'); await G.wait(4200); await m('歌は、最後まで続いた。……高いほうの声だけで。'); await m('低いほうの声がないと、どこか、すきまのあいた歌だった。');
+    await say('haru', '……先輩。影送り、しますか。'); await sendOff(['haru', 'nagi', 'fumi', 'ishii']); await m('空の白い影は、4つ。……何度数えても、4つだった。'); W.film = null;
+    W.useMap({ yard: 1, old: 1, only: 1, ww: 1064 }); Object.keys(ST).forEach(function (k) { delete ST[k]; }); dress(); ST.floorOpen = ST.flower = true; ROOM.kmono.locked = false; ROOM.kyomu.lit = false; W.place('nagi', 'kmono', 896, -1); W.follow('nagi'); W.snapCam(); G.setTime(''); await G.caption('1997年11月23日　旧校舎', '', 2200);
+    await m('次の年の、同じ日。取り壊しの前に、一度だけ、中へ入れてもらった。'); G.pic('well'); await m('井戸のふちに、白い菊が、もう置いてあった。三浦先生だと、みんなは言った。'); await m('……去年、同じ花を持っていたのは、だれだったろう。'); G.pic(null);
+    W.place('nagi', 'kyomu', 958, 1); W.snapCam(); await m('旧用務員室の、鍵かけの下。ひもでつるした、古い帳面があった。……あの夜も、ここにあったはずの物だ。'); G.pic('kashi'); await n('「11月23日　夜　旧物置　大久保　　返却　　　」', { label: '鍵貸出帳' }); await m('返却のところは、空いたまま。'); G.pic(null);
+    await m('あの夜。私は、この帳面の前を、素通りした。'); await m('三浦先生の新しい住所は、だれも知らない。……「ちがいます」と、今なら言えるのに。'); await G.wait(700);
+    return await G.badEnd('bad2', 'kgB', '2階へ上がる前に、旧用務員室の鍵の貸出帳に、気づかなかった。', LOOK);
   }
 
   // ------------------------------------------------------------------ spots
@@ -539,7 +617,7 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     await m('階段から落ちた人が、自分でこんなかっこうになるだろうか。……だれかが、直したんだ。私たちが来るより、前に。');
     G.clue('c_pose');
   } });
-  spot({ id: 'step', area: 'k0', x: 1036, h: 26, w: 16, label: '裏階段', when: function () { return chap() !== 'c1'; }, use: async function () {
+  spot({ id: 'step', area: 'k0', x: 1036, h: 26, w: 16, label: '裏階段', when: function () { return chap() !== 'c1' && chap() !== 'c5r'; }, use: async function () {
     G.pic('step');
     await m('上から3段目が、まっ二つに折れている。折れ口は白い。たった今、折れたばかりだ。');
     await m('ほこりの上に、大きな靴あとと、小さな靴あと。小さいほうは、2段目から4段目へ……この段を、またいでいる。');
@@ -564,6 +642,15 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
   } });
   spot({ id: 'bones', area: 'krika', x: 989, h: 40, w: 14, label: '骨の標本', when: function () { return true; }, use: async function () { await m('……っ。標本だ。わかってる、標本。明かりを当てると、こっちを見ている気がするだけ。'); } });
   spot({ id: 'keysold', area: 'kyomu', x: 956, y: 246, h: 14, w: 20, label: '鍵かけ', when: function () { return true; }, use: async function () { await m('古い鍵かけ。「旧物置」のくぎにだけ、何もかかっていない。'); } });
+  spot({ id: 'kashi', area: 'kyomu', x: 956, y: 262, h: 12, w: 14, label: '帳面', when: inCh('c5r'), use: async function () {
+    G.pic('kashi'); if (G.has('c_kashi')) { await m('「11月23日　夜　旧物置　大久保」。返却は、空いたまま。'); return; }
+    await m('鍵かけの下に、ひもでつるした古い帳面。「鍵貸出帳」。1976年の秋で、終わっている。'); await n('「11月16日　旧理科室　山口　　返却　済」\n「11月20日　旧音楽室　山口　　返却　済」', { label: '鍵貸出帳' }); await n('「11月23日　夜　旧物置　大久保　　返却　　　」', { label: '鍵貸出帳' });
+    await m('最後の一行だけ、返却のところが空いている。……アキさんが落ちた、あの夜だ。'); await m('落ちた人を助けるだけなら、鍵はいらない。……これは、戸を【閉める】ために、借りた鍵だ。'); G.pic(null);
+    G.clue('c_kashi'); HIST.fork('kgB', LOOK[0], 0, LOOK.slice(1)); G.st.flags.w = Object.assign({}, G.st.flags.w); G.st.flags.w.kgB = 1;
+  } });
+  spot({ id: 'c5rup', area: 'k0', x: 1036, h: 26, w: 16, label: '裏階段', noMark: 1, when: inCh('c5r'), use: async function () {
+    await m('上から3段目の折れた、裏階段。2階から、かすかに、ろうそくの明かりがもれている。'); if (await G.choose([{ text: '2階へ上がる', cls: '' }, { text: 'もう少し、下を見ておく', cls: 'sub' }]) === 0) G.endExplore();
+  } });
   spot({ id: 'memo', area: 'kyomu', x: 990, h: 16, w: 12, label: '手当てのメモ', when: inCh('c3', 'c4', 'c5'), use: async function () { G.pic('memo'); await m('ストーブの上の棚に、三浦先生の手当てのメモ。打った場所、脈の数、時刻。きちんとした字で、最後に「三浦恵子」。'); G.clue('c_memo'); } });
   spot({ id: 'sleep', area: 'kyomu', x: 938, h: 14, w: 26, label: '石井さん', when: inCh('c3'), use: async function () { await m('石井さんは、まだ眠っている。小さく、口が動いた。……「姉さん」と、言った気がした。'); } });
   G.spots = SP;
@@ -598,7 +685,12 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     c2: async function () { setup('c2'); if (!F('c2intro')) { F('c2intro', true); G.setTime('18:25'); W.place('nagi', 'k0', 972, 1); W.snapCam(); await m('歌を止めた人がいる。石井さんは、その人を追いかけて、階段から落ちた。……落とされた？'); } goal2(); await G.explore(); return 'c3'; },
     c3: async function () { setup('c3'); if (!F('c3intro')) { F('c3intro', true); G.setTime('18:50'); W.place('nagi', 'k0', 920, -1); W.snapCam(); await m('この校舎をよく知っている人。……二十年前に、ここにいた人だ。'); await m('合唱部には、アキさんのほかに、だれがいたんだろう。'); } goal3(); await G.explore(); return 'c4'; },
     c4: async function () { setup('c4'); if (!F('c4intro')) { F('c4intro', true); G.setTime('19:20'); W.place('nagi', 'k0', 924, 1); W.snapCam(); await m('石井さんが目を覚ました。……三浦先生の姿が、見えない。'); } goal4(); await G.explore(); return 'c5'; },
-    c5: async function () { setup('c5'); if (!F('c5intro')) { F('c5intro', true); G.setTime('19:45'); W.place('nagi', 'k0', 930, 1); W.snapCam(); await m('アキさんは、汽車に乗っていない。……それなら、どこに。'); await say('haru', '……先輩。もし、アキさんがまだ、この中にいたら。'); await G.mood('ハルの懐中電灯が、小さくふるえている。', [['手をつなぐ', ['m', 'ハルの手は、冷たかった。たぶん、私の手も。'], ['haru', '……手をつなぐと、明かり、ふるえないですね。']], ['「こわかったら、外で待ってて」', ['haru', 'いやです。……二十年も待った人が、いるのに。'], ['m', 'ハルは、懐中電灯を持ちなおした。']], ['あの歌を、小さく口ずさむ', ['m', '覚えたばかりの節を、息だけで歌った。'], ['haru', '……聞こえてるかな。'], ['m', '廊下の板が、ひとつだけ鳴った。']]]); await m('廊下のむこうに、だれかが立っている。白い花を、1本持って。'); } goal5(); await G.explore(); return 'c5x'; },
+    c5: async function () { setup('c5'); if (!F('c5intro')) { F('c5intro', true); G.setTime('19:45'); W.place('nagi', 'k0', 930, 1); W.snapCam(); await m('アキさんは、汽車に乗っていない。……それなら、どこに。'); await say('haru', '……先輩。もし、アキさんがまだ、この中にいたら。'); await G.mood('ハルの懐中電灯が、小さくふるえている。', [['手をつなぐ', ['m', 'ハルの手は、冷たかった。たぶん、私の手も。'], ['haru', '……手をつなぐと、明かり、ふるえないですね。']], ['「こわかったら、外で待ってて」', ['haru', 'いやです。……二十年も待った人が、いるのに。'], ['m', 'ハルは、懐中電灯を持ちなおした。']], ['あの歌を、小さく口ずさむ', ['m', '覚えたばかりの節を、息だけで歌った。'], ['haru', '……聞こえてるかな。'], ['m', '廊下の板が、ひとつだけ鳴った。']]]); await m('廊下のむこうに、だれかが立っている。白い花を、1本持って。'); } goal5(); await G.explore(); return 'c5r'; },
+    // a last look round downstairs. One thing can be passed by
+    c5r: async function () {
+      setup('c5r'); if (!F('c5rintro')) { F('c5rintro', true); G.setTime('20:00'); W.place('nagi', 'k0', 914, -1); W.snapCam(); await m('コンクリートの下から、アキさんが見つかった。石井さんは、井戸のそばを動かない。'); await m('2階へ上がる前に、この階を、もう一度だけ見ておこう。……二十年前の今夜、ここで何があったのか。まだ、全部は聞いていない。'); }
+      goal5r(); await G.explore(); return 'c5x';
+    },
     // a fork: what she does before climbing the stairs
     c5x: async function () {
       setup('c5'); W.hide('okubo'); ST.floorOpen = ST.flower = true; G.objective(''); G.setTime('20:02'); W.place('ishii', 'k0', 906, -1); W.place('tatsuo', 'k0', 884, 1); W.place('haru', 'k0', 938, -1); W.place('nagi', 'k0', 922, -1); W.snapCam();
@@ -633,7 +725,11 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
       }
       return 'c6';
     },
-    c6: async function () { G.objective(''); await finale(); await epilogue(); return null; }
+    c6: async function () { G.objective(''); await finale(); return 'c6x'; },
+    c6x: async function () { G.objective(''); stage6(); return await beforeTape() ? 'c6z' : F('c5rintro') && !G.has('c_kashi') ? 'c6y' : 'c6b'; },
+    c6b: async function () { G.objective(''); stage6(); await playTape(); await truth(); await epilogue(); return null; },
+    c6y: async function () { G.objective(''); stage6(); await playTape(); return await bad2(); },
+    c6z: async function () { G.objective(''); stage6(); return await bad1(); }
   };
   G.EP = { deduce: async function () { await ({ c2: deduce2, c3: deduce3, c4: deduce4, c5: deduce5 })[chap()](); } };
   G.deduceReady = function () {
@@ -645,9 +741,10 @@ G.episode('ep3', { no: '第3話', name: '旧校舎の合唱' }, function () {
     if (c === 'c2') return '石井さんの寝かされ方、裏階段の折れた段、2階のデッキ。それから、ハルの録音。';
     if (c === 'c3') return '2階の旧図書室の本棚。それから、ハルが撮っておいた絵の写真と、旧用務員室のメモ。';
     if (c === 'c4') return 'スケッチは、後ろ姿。絵は、前から。右下の「推理する」で、人形を回して考えよう。';
+    if (c === 'c5r') return G.has('c_kashi') ? '裏階段から、2階へ上がろう。' : '黒部さんが、鍵のことで、首をかしげていた。';
     if (c === 'c5') return '2階の旧音楽室で、色のちがう床板を見よう。それから、鍵のかかった旧物置のすきまも。';
     return null;
   };
-  G.CHNAME = { c1: '取り壊しの二日前', c2: '床が鳴る', c3: '二十年前の4人', c4: '駅の影', c5: '床の下', c5x: '階段の下', c6: '合唱' };
+  G.CHNAME = { c1: '取り壊しの二日前', c2: '床が鳴る', c3: '二十年前の4人', c4: '駅の影', c5: '床の下', c5r: '二十年前の夜', c5x: '階段の下', c6: '合唱', c6x: 'テープの続き', c6b: '歌', c6y: '戸の閉まる音', c6z: '止めた歌' };
   return { CH: CH, first: 'c1', title: function () { dress(); W.place('nagi', 'yard', 640, 1); } };
 });

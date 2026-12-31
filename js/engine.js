@@ -70,6 +70,10 @@
     try { var o = JSON.parse(renamed(get('kageokuri.' + ep + '.v1')) || 'null'); if (o && o.chapter) return { v: 2, ep: ep, time: o.time, ch: o.chapter, title: '', clues: o.clues.length, at: 0, base: JSON.stringify(o), trig: null, log: [] }; } catch (e) { }
     return null;
   };
+  // another ending than the last one. fork: where the way parted; miss: what was passed by without a choice [question, seen, not seen]. The record goes back to the fork, so going on begins there
+  G.badEnd = async function (id, fork, why, miss) {
+    G.pic(null); if (miss) HIST.fork(fork, miss[0], 1, miss.slice(1)); var a = await HIST.ended(id, why), s = G.forkRec(fork); rec = null; if (s) put(autoKey(s.ep), JSON.stringify(s)); return { end: id, next: a === 'again' ? s : null };
+  };
   G.clearSave = function (ep) { del(autoKey(ep || G.ep)); del('kageokuri.' + (ep || G.ep) + '.v1'); };
   var won = {};   // kept here too, for a browser that refuses to store anything
   G.cleared = function (ep) { return !!won[ep] || (get('kageokuri.cleared.v1') || '').split(' ').indexOf(ep) >= 0; };
@@ -100,7 +104,7 @@
   };
   W.onEnter = G.enter;
 
-  HIST.setup({ key: 'kageokuri', fmt: function (t) { return fmt(t); }, blocked: function () { return !!rp || !$('modal').classList.contains('hidden'); }, sound: function () { SND.init(); SND.play('page'); }, right: 106, top: 4, h: 28 });
+  HIST.setup({ key: 'kageokuri', ends: [{ id: 'good', name: 'グッドエンド', title: '「歌は、最後まで」' }, { id: 'bad1', name: 'バッドエンド1', title: '「途中で終わる歌」' }, { id: 'bad2', name: 'バッドエンド2', title: '「低い声のない歌」' }], done: function () { return G.cleared('ep3'); }, fmt: function (t) { return fmt(t); }, blocked: function () { return !!rp || !$('modal').classList.contains('hidden'); }, sound: function () { SND.init(); SND.play('page'); }, right: 106, top: 4, h: 28 });
 
   // ------------------------------------------------------------------ loop
   var last = performance.now(), labelT = 0, lastArea = null;
@@ -918,9 +922,11 @@
         if (!G.isOpen(i)) items.push({ text: e.no + '　' + e.name, tag: G.EPS[i - 1].no + 'をクリアすると開く', locked: 1 });
         else items.push({ text: e.no + '　' + e.name, tag: G.cleared(e.id) ? 'クリア' : autos[i] ? '途中' : '', ep: i });
       });
+      if (HIST.ends().length) items.push({ text: '見た結末', tag: HIST.ends().length + ' / 3', ends: 1, cls: 'sub' });
       if (G.slots().some(Boolean)) items.push({ text: 'セーブから再開', slots: 1, cls: 'sub' });
       var c = items[await chooseLive(items)];
       if (c.go) out = c.go;
+      else if (c.ends) await HIST.showEnds();
       else if (c.slots) {
         lead('どのセーブから再開しますか？');
         var all = G.slots(), k = await chooseLive(all.map(function (s, i) { var t = s && slotText(s); return { text: (i + 1) + '．' + (t ? t.text : '（空き）'), tag: t ? s.time + '　' + t.tag : '' }; }).concat([{ text: 'もどる', cls: 'sub' }]));
@@ -956,7 +962,7 @@
   var FORKS = G.FORKS = {
     ep1: [{ id: 'kg1', ch: 'c5x', name: 'みんなを美術室に集める前', ways: 2 }],
     ep2: [{ id: 'kg2', ch: 'c5x', name: '屋上へ行く前', ways: 2 }],
-    ep3: [{ id: 'kg3', ch: 'c5x', name: '旧物置を出て、2階へ上がる前', ways: 2 }]
+    ep3: [{ id: 'kgB', ch: 'c5r', name: '階段を上がる前の、見回り', ways: 2 }, { id: 'kg3', ch: 'c5x', name: '旧物置を出て、2階へ上がる前', ways: 2 }, { id: 'kgA', ch: 'c6x', name: 'テープの続きを、聞く前', ways: 2 }]
   };
   // returns the first chapter to run
   function openEp(o) {
@@ -977,7 +983,7 @@
       else if (G._resume) rec = { base: JSON.stringify(G.st), trig: null, log: [] };
       else { HIST.head((G.CHNAME || {})[ch]); mark(); if (ch === R.first) { G.st.pos = null; rec.base = JSON.stringify(G.st); auto(); } }
       if (!rp || !rp.trig) (FORKS[id] || []).forEach(function (f) { if (f.ch === ch) HIST.keep(f.id, JSON.stringify({ v: 2, ep: id, time: G.st.time, ch: ch, title: (G.CHNAME || {})[ch] || '', clues: G.st.clues.length, at: 0, base: rec.base, trig: null, log: [], sheets: G.st.sheets })); });
-      ch = await R.CH[ch](); G._resume = null;
+      ch = await R.CH[ch](); G._resume = null; if (ch && ch.end) { HIST.off(); return ch; }
     }
     HIST.off(); G.markCleared(id); G.clearSave(id);
   };
@@ -985,7 +991,7 @@
     var o = await title();
     for (;;) {
       var ch = openEp(o), id = G.ep; SND.ambient(!W.state.clear);
-      await G.run(id, ch);
+      var end = await G.run(id, ch); if (end) { G.busy = 1; rec = null; G.ep = null; o = end.next ? { save: end.next } : await title(); continue; }
       var i = G.EPS.indexOf(epOf(id)), nx = G.EPS[i + 1]; G.busy = 1; rec = null; G.ep = null;
       if (nx && await chooseLive([nx.no + '「' + nx.name + '」へ進む', { text: 'タイトルへ', cls: 'sub' }]) === 0) { o = G.autoSave(nx.id) ? { save: G.autoSave(nx.id) } : { ep: nx.id }; continue; }
       o = await title();

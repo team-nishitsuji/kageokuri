@@ -10,6 +10,14 @@
     hisa: '482fg00|4828hvu|487vhv2|v86oh92|486vhvu|e86qh98|d86i1v8|l87vo34|k9259v4|49258j2|4f29oc0',
     koko: '000800g0g000|00081sg0g090|fu0817u0g08g|000814g0g0go|007vp7ufvhgc|00081s40g3vu|000817u0g048|00081640g048|vv081t40g0c8|00081040g08g|000800s0g1jg',
     kyuu: '00440208a0404g|nu44050892fpvs|k24vgagvv3cgvs|k2f00i8483j1vu|k2493vm9v75g8i|nu4gg20dv7r8vu|k2fq3vsv93cgvs|k2da1vo9v338vs|k244108993cgvs|nu4b1vo99270co|k24gh089b2c1g6',
+    kcho: '882m0817o|fu4a29140|hudt293vg|ua45293fg|bu7v3v3c0|vu7u083fo|tu7u48je8|p87u48jtg|uu2c7vh4g|00c340h68',
+    kbutsu: '004g3v0|jukg2l0|i2ev3v0|i2ld7vg|jukl3v0|i26l3v0|i2t93v0|i2493v0|ju4h3vg|i246200',
+    kokubo: '10102v0|101s2h0|10242h0|vu686v0|1048640|1g0o3vg|2g0k2e0|28162l0|446334g|o280240',
+    kyama: '1000|107u|h242|h242|h242|h242|h242|h27u|vu42|g000',
+    krika2: '000v1h040|juel7d3vo|i24l15208|i24v7h3vo|juel150h0|i24v3l0eg|i27v5hhvg|i2845f040|ju1v113vo|i20011000',
+    kongaku: '000g08040|jufv6t3vo|i2243m208|i2240s3vo|jufv2tgh0|i27u480eg|i27u7vhvg|i2420s040|ju7u1b3vo|i24268g00',
+    khen: '0020|ju2f|a0f9|3s29|r4fp|ak29|a859|dm5r|k0ao|ju08',
+    kzumi: '08|fv|14|8o|3n|1u|92|9u|92|i2',
     _: ''
   };
   Object.keys(T).forEach(function (k) { W.ART.T[k] = T[k]; });
@@ -67,6 +75,11 @@
   PICS.patch = function (R) {
     var i, j; R(18, 24, 156, 128, GR[0]); for (i = 0; i < 9; i++) for (j = 0; j < 3; j++) { R(20 + j * 51 + (i % 2) * 8, 26 + i * 14, 50, 13, GR[3 + (i + j) % 2]); R(20 + j * 51 + (i % 2) * 8, 26 + i * 14, 50, 1, GR[5]); } R(172, 24, 10, 128, GR[0]);
     R(66, 52, 62, 58, GR[0]); for (i = 0; i < 5; i++) { R(68, 54 + i * 11, 58, 10, GR[8]); R(68, 54 + i * 11, 58, 1, GR[10]); [71, 122].forEach(function (x) { R(x, 58 + i * 11, 2, 2, GR[3]); }); }
+  };
+  // the old key book: what was lent, to whom, and whether it came back
+  PICS.kashi = function (R) {
+    R(14, 26, 164, 122, GR[0]); R(15, 27, 162, 120, GR[9]); R(15, 27, 6, 120, GR[7]); R(92, 18, 2, 12, GR[7]); R(98, 18, 2, 12, GR[7]); text(R, 'kcho', 26, 33, GR[1]); text(R, 'khen', 146, 33, GR[4]); R(22, 48, 152, 1, GR[4]);
+    [['11/16', 'krika2', 'kyama', 1], ['11/20', 'kongaku', 'kyama', 1], ['11/23', 'kbutsu', 'kokubo', 0]].forEach(function (r, i) { var y = 56 + i * 28; fig(R, r[0], 26, y + 3, GR[3]); text(R, r[1], 58, y, GR[2]); text(R, r[2], 108, y, GR[2]); if (r[3]) { R(147, y - 2, 15, 15, GR[7]); R(148, y - 1, 13, 13, GR[9]); text(R, 'kzumi', 149, y, GR[4]); } else R(144, y - 4, 24, 19, GR[11]); R(22, y + 19, 152, 1, GR[7]); });
   };
   // white flowers on the lid of an old well
   PICS.well = function (R) {
